@@ -1,0 +1,53 @@
+spring:
+  cloud:
+    config:
+      enabled: false
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: user-service
+              uri: lb://user-service
+              predicates:
+                - Path=/api/users/**
+            - id: catalog-service
+              uri: lb://catalog-service
+              predicates:
+                - Path=/api/series/**
+            - id: catalog-movies
+              uri: lb://catalog-service
+              predicates:
+                - Path=/api/movies/**
+            - id: catalog-content
+              uri: lb://catalog-service
+              predicates:
+                - Path=/api/catalog/**
+            - id: catalog-posters
+              uri: lb://catalog-service
+              predicates:
+                - Path=/api/posters/**
+            - id: library-service
+              uri: lb://library-service
+              predicates:
+                - Path=/api/library/**
+            - id: review-service
+              uri: lb://review-service
+              predicates:
+                - Path=/api/reviews/**
+  config:
+    import: "optional:"
+
+app:
+  jwt:
+    secret: test-secret-key-for-jwt-hs256-signing-must-be-long-enough-32b
+    issuer: kinopoisk-user-service-test
+
+eureka:
+  client:
+    enabled: false
+    register-with-eureka: false
+    fetch-registry: false
+
+logging:
+  level:
+    com.kinopoisk: DEBUG

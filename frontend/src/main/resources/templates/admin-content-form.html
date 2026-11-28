@@ -1,0 +1,234 @@
+﻿<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(${editing ? 'Редактировать тайтл' : 'Добавить тайтл'}, ~{::content})}">
+<body>
+<th:block th:fragment="content">
+
+    <section class="section" data-page="admin-content-form">
+        <div class="page-head">
+            <div class="page-head-title">
+                <h1 class="section-title"
+                    th:text="${editing ? (type == 'MOVIE' ? 'Редактировать фильм' : 'Редактировать сериал') : (type == 'MOVIE' ? 'Новый фильм' : 'Новый сериал')}">
+                    Новый тайтл
+                </h1>
+                <a class="muted" th:if="${editing}"
+                   th:href="${kind == 'movie' ? '/movies/' + contentId : '/series/' + contentId}">← К странице тайтла</a>
+            </div>
+            <div class="tabs" th:unless="${editing}">
+                <a class="tab" th:classappend="${type != 'MOVIE'} ? 'active'"
+                   th:href="@{/admin/content/new(type='SERIES')}">Сериал</a>
+                <a class="tab" th:classappend="${type == 'MOVIE'} ? 'active'"
+                   th:href="@{/admin/content/new(type='MOVIE')}">Фильм</a>
+            </div>
+        </div>
+
+        <div class="alert alert-error" th:if="${error != null}" th:text="${error}"></div>
+
+        <form class="card" method="post" enctype="multipart/form-data" novalidate
+              th:action="${editing ? '/admin/content/' + kind + '/' + contentId + '/edit' : '/admin/content/new'}">
+            <input type="hidden" name="type" th:value="${type}" th:if="${!editing}">
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="title">Название</label>
+                    <input type="text" id="title" name="title" th:value="${form['title']}" maxlength="200" autofocus>
+                    <div class="field-error" th:if="${fieldErrors != null and fieldErrors['title'] != null}"
+                         th:text="${fieldErrors['title']}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="originalTitle">Оригинальное название (необязательно)</label>
+                    <input type="text" id="originalTitle" name="originalTitle"
+                           th:value="${form['originalTitle']}" maxlength="200">
+                    <div class="field-error"
+                         th:if="${fieldErrors != null and fieldErrors['originalTitle'] != null}"
+                         th:text="${fieldErrors['originalTitle']}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="releaseYear">Год выпуска</label>
+                    <input type="text" id="releaseYear" name="releaseYear" th:value="${form['releaseYear']}"
+                           inputmode="numeric" maxlength="4" placeholder="2024">
+                    <div class="field-error"
+                         th:if="${fieldErrors != null and fieldErrors['releaseYear'] != null}"
+                         th:text="${fieldErrors['releaseYear']}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="country">Страна (необязательно)</label>
+                    <input type="text" id="country" name="country" th:value="${form['country']}" maxlength="60">
+                    <div class="field-error" th:if="${fieldErrors != null and fieldErrors['country'] != null}"
+                         th:text="${fieldErrors['country']}"></div>
+                </div>
+
+                <div class="field" th:if="${type != 'MOVIE'}">
+                    <label for="endYear">Год окончания (необязательно)</label>
+                    <input type="text" id="endYear" name="endYear" th:value="${form['endYear']}"
+                           inputmode="numeric" maxlength="4">
+                    <div class="field-error" th:if="${fieldErrors != null and fieldErrors['endYear'] != null}"
+                         th:text="${fieldErrors['endYear']}"></div>
+                </div>
+            </div>
+
+            <div class="form-grid" th:if="${type != 'MOVIE'}">
+                <div class="field">
+                    <label for="status">Статус</label>
+                    <select id="status" name="status">
+                        <option th:each="s : ${seriesStatuses}" th:value="${s}" th:text="${s}"
+                                th:selected="${form['status'] == s}"></option>
+                    </select>
+                    <div class="field-error" th:if="${fieldErrors != null and fieldErrors['status'] != null}"
+                         th:text="${fieldErrors['status']}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="seasonsCount">Количество сезонов</label>
+                    <input type="text" id="seasonsCount" name="seasonsCount" th:value="${form['seasonsCount']}"
+                           inputmode="numeric" maxlength="3">
+                    <div class="field-error"
+                         th:if="${fieldErrors != null and fieldErrors['seasonsCount'] != null}"
+                         th:text="${fieldErrors['seasonsCount']}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="episodesCount">Количество серий</label>
+                    <input type="text" id="episodesCount" name="episodesCount" th:value="${form['episodesCount']}"
+                           inputmode="numeric" maxlength="5">
+                    <div class="field-error"
+                         th:if="${fieldErrors != null and fieldErrors['episodesCount'] != null}"
+                         th:text="${fieldErrors['episodesCount']}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="episodeDuration">Длительность серии, мин (необязательно)</label>
+                    <input type="text" id="episodeDuration" name="episodeDuration"
+                           th:value="${form['episodeDuration']}" inputmode="numeric" maxlength="3">
+                    <div class="field-error"
+                         th:if="${fieldErrors != null and fieldErrors['episodeDuration'] != null}"
+                         th:text="${fieldErrors['episodeDuration']}"></div>
+                </div>
+            </div>
+
+            <div class="form-grid" th:if="${type == 'MOVIE'}">
+                <div class="field">
+                    <label for="durationMinutes">Длительность, мин</label>
+                    <input type="text" id="durationMinutes" name="durationMinutes"
+                           th:value="${form['durationMinutes']}" inputmode="numeric" maxlength="3">
+                    <div class="field-error"
+                         th:if="${fieldErrors != null and fieldErrors['durationMinutes'] != null}"
+                         th:text="${fieldErrors['durationMinutes']}"></div>
+                </div>
+                <input type="hidden" name="status" value="Вышел">
+            </div>
+
+            <div class="field">
+                <label for="description">Описание (необязательно)</label>
+                <textarea id="description" name="description" maxlength="2000"
+                          th:text="${form['description']}"></textarea>
+                <div class="field-error" th:if="${fieldErrors != null and fieldErrors['description'] != null}"
+                     th:text="${fieldErrors['description']}"></div>
+            </div>
+
+            <div class="field">
+                <label for="genres">Жанры через запятую</label>
+                <input type="text" id="genres" name="genres" th:value="${form['genres']}"
+                       placeholder="Драма, Криминал">
+                <div class="field-error" th:if="${fieldErrors != null and fieldErrors['genres'] != null}"
+                     th:text="${fieldErrors['genres']}"></div>
+            </div>
+
+            <fieldset class="poster-choice">
+                <legend>Обложка</legend>
+
+                <div class="poster-editor">
+                    <div class="poster-preview" th:if="${editing}">
+                        <img th:if="${hasPoster}"
+                             th:src="${'/poster/' + kind + '/' + contentId + '?v=' + (posterVersion == null ? 'edit' : posterVersion)}"
+                             alt="Текущая обложка">
+                        <div class="poster-preview-empty" th:unless="${hasPoster}">Без обложки</div>
+                        <span class="muted">Текущая обложка</span>
+                    </div>
+
+                    <div class="poster-options">
+                        <div class="radio-row">
+                            <label th:if="${editing and hasPoster}">
+                                <input type="radio" name="posterMode" value="keep"
+                                       th:checked="${form['posterMode'] == null or form['posterMode'] == 'keep'}">
+                                Оставить текущую обложку
+                            </label>
+                            <label>
+                                <input type="radio" name="posterMode" value="none"
+                                       th:checked="${form['posterMode'] == 'none'}">
+                                <span th:text="${editing ? 'Удалить обложку — заглушка с первой буквой названия' : 'Без обложки — заглушка с первой буквой названия'}">Без обложки</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="posterMode" value="file"
+                                       th:checked="${form['posterMode'] == 'file'}">
+                                Загрузить файл
+                            </label>
+                            <label>
+                                <input type="radio" name="posterMode" value="url"
+                                       th:checked="${form['posterMode'] == 'url'}">
+                                Указать ссылку на картинку
+                            </label>
+                        </div>
+
+                        <div class="field" id="poster-file-block">
+                            <label for="posterFile">Файл обложки (PNG, JPEG, GIF, WebP или SVG, до 5 МБ)</label>
+                            <input type="file" id="posterFile" name="posterFile" accept="image/*">
+                            <div class="field-error"
+                                 th:if="${fieldErrors != null and fieldErrors['posterFile'] != null}"
+                                 th:text="${fieldErrors['posterFile']}"></div>
+                        </div>
+
+                        <div class="field" id="poster-url-block">
+                            <label for="posterUrl">Ссылка на картинку</label>
+                            <input type="text" id="posterUrl" name="posterUrl" th:value="${form['posterUrl']}"
+                                   placeholder="https://example.com/poster.jpg" maxlength="1000">
+                            <div class="field-error"
+                                 th:if="${fieldErrors != null and fieldErrors['posterUrl'] != null}"
+                                 th:text="${fieldErrors['posterUrl']}"></div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="form-actions">
+                <button type="submit" class="btn"
+                        th:text="${editing ? 'Сохранить изменения' : (type == 'MOVIE' ? 'Создать фильм' : 'Создать сериал')}">
+                    Создать
+                </button>
+                <a class="btn btn-secondary"
+                   th:href="${editing ? (kind == 'movie' ? '/movies/' + contentId : '/series/' + contentId) : '/catalog'}">Отмена</a>
+            </div>
+        </form>
+    </section>
+
+    <script th:inline="none">
+        (function () {
+            var radios = document.querySelectorAll('input[name="posterMode"]');
+            var fileBlock = document.getElementById('poster-file-block');
+            var urlBlock = document.getElementById('poster-url-block');
+            if (!fileBlock || !urlBlock) {
+                return;
+            }
+            function refresh() {
+                var mode = 'none';
+                radios.forEach(function (radio) {
+                    if (radio.checked) {
+                        mode = radio.value;
+                    }
+                });
+                fileBlock.style.display = mode === 'file' ? '' : 'none';
+                urlBlock.style.display = mode === 'url' ? '' : 'none';
+            }
+            radios.forEach(function (radio) {
+                radio.addEventListener('change', refresh);
+            });
+            refresh();
+        })();
+    </script>
+
+</th:block>
+</body>
+</html>

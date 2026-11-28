@@ -1,0 +1,146 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-11-05 14:48:01.636 INFO  [library-service,] c.k.l.LibraryServiceApplication - Starting LibraryServiceApplication v1.0.0 using Java 24.0.2 with PID 6924 (C:\Users\krator\IdeaProjects\KinoPoisk\library-service\target\library-service-1.0.0.jar started by krator in C:\Users\krator\IdeaProjects\KinoPoisk)
+2026-11-05 14:48:01.666 INFO  [library-service,] c.k.l.LibraryServiceApplication - No active profile set, falling back to 1 default profile: "default"
+2026-11-05 14:48:01.968 INFO  [library-service,] o.s.c.c.c.ConfigServerConfigDataLoader - Fetching config from server at : http://localhost:8888
+2026-11-05 14:48:01.979 INFO  [library-service,] o.s.c.c.c.ConfigServerConfigDataLoader - Located environment: name=library-service, profiles=[default], label=null, version=null, state=null
+2026-11-05 14:48:08.010 INFO  [library-service,] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-05 14:48:08.672 INFO  [library-service,] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 616 ms. Found 1 JPA repository interface.
+2026-11-05 14:48:10.878 INFO  [library-service,] o.s.cloud.context.scope.GenericScope - BeanFactory id=f6afb442-db00-3c61-813c-0fbc74342231
+2026-11-05 14:48:13.980 INFO  [library-service,] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8084 (http)
+2026-11-05 14:48:14.028 INFO  [library-service,] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-11-05 14:48:14.031 INFO  [library-service,] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-11-05 14:48:14.122 INFO  [library-service,] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 12128 ms
+2026-11-05 14:48:16.873 INFO  [library-service,] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-11-05 14:48:17.487 INFO  [library-service,] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@330d16af
+2026-11-05 14:48:17.492 INFO  [library-service,] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-11-05 14:48:17.555 INFO  [library-service,] org.flywaydb.core.FlywayExecutor - Environment: default
+2026-11-05 14:48:17.557 INFO  [library-service,] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql:******** (PostgreSQL 18.3)
+2026-11-05 14:48:17.808 INFO  [library-service,] o.f.core.internal.command.DbValidate - Successfully validated 2 migrations (execution time 00:00.097s)
+2026-11-05 14:48:17.846 INFO  [library-service,] o.f.core.internal.command.DbMigrate - Current version of schema "public": 2
+2026-11-05 14:48:17.859 INFO  [library-service,] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+2026-11-05 14:48:18.337 INFO  [library-service,] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-05 14:48:18.500 INFO  [library-service,] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.2.12.Final
+2026-11-05 14:48:20.191 INFO  [library-service,] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-05 14:48:20.467 INFO  [library-service,] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/kinopoisk_library]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.3
+	Default catalog/schema: kinopoisk_library/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-05 14:48:23.438 INFO  [library-service,] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-05 14:48:23.575 INFO  [library-service,] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-05 14:48:24.275 INFO  [library-service,] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-05 14:48:26.929 INFO  [library-service,] o.s.cloud.commons.util.InetUtils - Cannot determine local hostname
+2026-11-05 14:48:27.046 INFO  [library-service,] o.s.c.o.FeignClientFactoryBean - For 'catalog-service' URL not provided. Will try picking an instance via load-balancing.
+2026-11-05 14:48:32.932 INFO  [library-service,] o.s.cloud.commons.util.InetUtils - Cannot determine local hostname
+2026-11-05 14:48:33.038 INFO  [library-service,] o.s.c.n.e.c.DiscoveryClientOptionalArgsConfiguration - Eureka HTTP Client uses RestClient.
+2026-11-05 14:48:33.276 WARN  [library-service,] o.s.c.l.c.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-11-05 14:48:33.347 INFO  [library-service,] o.s.b.a.e.web.EndpointLinksResolver - Exposing 8 endpoints beneath base path '/actuator'
+2026-11-05 14:48:33.603 INFO  [library-service,] o.s.c.n.eureka.InstanceInfoFactory - Setting initial instance status as: STARTING
+2026-11-05 14:48:34.614 INFO  [library-service,] o.s.c.n.e.s.EurekaServiceRegistry - Registering application LIBRARY-SERVICE with eureka with status UP
+2026-11-05 14:48:34.669 INFO  [library-service,] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8084 (http) with context path '/'
+2026-11-05 14:48:34.672 INFO  [library-service,] o.s.c.n.e.s.EurekaAutoServiceRegistration - Updating port to 8084
+2026-11-05 14:48:35.684 INFO  [library-service,] o.s.cloud.commons.util.InetUtils - Cannot determine local hostname
+2026-11-05 14:48:35.723 INFO  [library-service,] c.k.l.LibraryServiceApplication - Started LibraryServiceApplication in 40.128 seconds (process running for 43.095)
+2026-11-05 14:48:35.921 WARN  [library-service,] o.s.c.events.SpringDocAppInitializer - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-05 14:48:35.922 WARN  [library-service,] o.s.c.events.SpringDocAppInitializer - SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-11-05 14:48:36.360 INFO  [library-service,] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-05 14:48:36.367 INFO  [library-service,] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-11-05 14:48:36.373 INFO  [library-service,] o.s.web.servlet.DispatcherServlet - Completed initialization in 4 ms
+2026-11-05 14:55:32.033 WARN  [library-service,983479a7-7dc8-4a42-a3f5-d3fb46c6aa35] o.s.d.w.c.SpringDataJackson3Configuration$PageModule$WarningLoggingModifier - Serializing PageImpl instances as-is is not supported, meaning that there is no guarantee about the stability of the resulting JSON structure!
+	For a stable JSON structure, please use Spring Data's PagedModel (globally via @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO))
+	or Spring HATEOAS and Spring Data's PagedResourcesAssembler as documented in https://docs.spring.io/spring-data/commons/reference/repositories/core-extensions.html#core.web.pageables.
+
+2026-11-05 14:55:32.063 INFO  [library-service,983479a7-7dc8-4a42-a3f5-d3fb46c6aa35] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (1540 ms)
+2026-11-05 14:55:32.237 INFO  [library-service,6b0a2dd7-1fb4-41e0-850c-81896815190b] c.k.l.config.RequestTraceFilter - GET /api/library/stats -> 200 (140 ms)
+2026-11-05 14:55:44.751 INFO  [library-service,1f260928-f988-4b52-be76-b4ae519e6007] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (14 ms)
+2026-11-05 14:55:44.799 INFO  [library-service,fb4195fc-43e1-4149-afda-b5180b763773] c.k.l.config.RequestTraceFilter - GET /api/library/stats -> 200 (22 ms)
+2026-11-05 14:55:46.398 INFO  [library-service,9469a781-86b1-4751-af2b-3da3981d0c0a] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (13 ms)
+2026-11-05 14:55:48.193 INFO  [library-service,5213805b-c480-4407-8020-16f10a549cb6] c.k.l.config.RequestTraceFilter - GET /api/library/by-content/MOVIE/26 -> 404 (61 ms)
+2026-11-05 14:55:55.845 INFO  [library-service,6ee35452-68e7-4f34-82ec-71618c536538] c.k.l.config.RequestTraceFilter - GET /api/library/by-content/MOVIE/26 -> 404 (15 ms)
+2026-11-05 14:55:56.689 INFO  [library-service,6e3b947f-68ce-48e4-9426-145c412dcf69] c.k.library.service.LibraryService - Ñîçäàíà çàïèñü äíåâíèêà id=23 userId=18 content=MOVIE id=26 status=COMPLETED
+2026-11-05 14:55:56.763 INFO  [library-service,6e3b947f-68ce-48e4-9426-145c412dcf69] c.k.l.config.RequestTraceFilter - POST /api/library -> 201 (896 ms)
+2026-11-05 14:55:56.937 INFO  [library-service,24674911-6f18-4ffe-a6da-50408287bd33] c.k.l.config.RequestTraceFilter - GET /api/library/by-content/MOVIE/26 -> 200 (39 ms)
+2026-11-05 14:56:04.434 INFO  [library-service,e3d6ca3a-03da-43f4-90da-a154042d16fc] c.k.l.config.RequestTraceFilter - GET /api/library/by-content/MOVIE/26 -> 200 (31 ms)
+2026-11-05 14:56:08.461 INFO  [library-service,dc8751e4-93f3-48d7-b0d8-30cc093ea6f6] c.k.l.config.RequestTraceFilter - GET /api/library/by-content/MOVIE/26 -> 200 (20 ms)
+2026-11-05 14:56:10.054 INFO  [library-service,3276837d-29fa-4ecb-a5c6-5a888a357c99] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (105 ms)
+2026-11-05 14:56:10.083 INFO  [library-service,67af2651-b8ac-457a-ae20-d80b39ce7ebb] c.k.l.config.RequestTraceFilter - GET /api/library/stats -> 200 (15 ms)
+2026-11-05 14:56:13.322 INFO  [library-service,e1af5823-078e-4bd1-8a25-924c7d7958d6] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (15 ms)
+2026-11-05 14:56:13.347 INFO  [library-service,326775dc-e9e4-4b65-8b4f-a442cc25494f] c.k.l.config.RequestTraceFilter - GET /api/library/stats -> 200 (12 ms)
+2026-11-05 14:56:13.761 INFO  [library-service,cb29f654-49c4-46f0-b13c-9521d2866087] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (7 ms)
+2026-11-05 14:56:13.785 INFO  [library-service,ea37fef2-8558-4fa6-a057-c4e0914d1dbb] c.k.l.config.RequestTraceFilter - GET /api/library/stats -> 200 (11 ms)
+2026-11-05 14:56:15.292 INFO  [library-service,eebf19a5-3196-42cb-a41a-bd65c43da552] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (31 ms)
+2026-11-05 14:56:15.318 INFO  [library-service,cf746a0b-efa1-467b-8c7b-1ee519671f14] c.k.l.config.RequestTraceFilter - GET /api/library/stats -> 200 (11 ms)
+2026-11-05 14:56:18.987 INFO  [library-service,362e8838-20ac-43fe-b0e1-ed827f56e440] c.k.library.service.LibraryService - Îáíîâë¸í ïğîãğåññ id=23 userId=18 status=WATCHING S0E0
+2026-11-05 14:56:19.039 INFO  [library-service,362e8838-20ac-43fe-b0e1-ed827f56e440] c.k.l.config.RequestTraceFilter - PATCH /api/library/23/progress -> 200 (110 ms)
+2026-11-05 14:56:19.113 INFO  [library-service,311091b0-caf4-4022-873d-a172c53d45a4] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (37 ms)
+2026-11-05 14:56:19.148 INFO  [library-service,a1e13bfb-43e2-4c74-ac0c-c79a40347f52] c.k.l.config.RequestTraceFilter - GET /api/library/stats -> 200 (17 ms)
+2026-11-05 14:56:21.003 INFO  [library-service,87948fae-fbb3-4f26-8c8c-5082452aa397] c.k.library.service.LibraryService - Óäàëåíà çàïèñü äíåâíèêà id=23 userId=18
+2026-11-05 14:56:21.024 INFO  [library-service,87948fae-fbb3-4f26-8c8c-5082452aa397] c.k.l.config.RequestTraceFilter - DELETE /api/library/23 -> 204 (41 ms)
+2026-11-05 14:56:21.069 INFO  [library-service,dd0aa06d-862d-4900-9e4f-002b6ae9238f] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (11 ms)
+2026-11-05 14:56:21.105 INFO  [library-service,ac2883c9-7504-4c63-a939-684a1c725df0] c.k.l.config.RequestTraceFilter - GET /api/library/stats -> 200 (19 ms)
+2026-11-05 14:56:23.273 INFO  [library-service,2901f752-a57f-4ffc-8599-aff7a3a1fc96] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (11 ms)
+2026-11-05 14:56:33.382 INFO  [library-service,607498e3-768c-457c-a458-aa2ffc9e275d] c.k.l.config.RequestTraceFilter - GET /api/library/by-content/SERIES/54 -> 404 (10 ms)
+2026-11-05 14:56:39.648 INFO  [library-service,9eae0c95-6972-4784-94d3-c9e8399800dc] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (10 ms)
+2026-11-05 14:56:39.682 INFO  [library-service,0a1cec32-3bc1-435a-b9bb-1fe6e79520da] c.k.l.config.RequestTraceFilter - GET /api/library/stats -> 200 (14 ms)
+2026-11-05 14:56:59.655 INFO  [library-service,d479ecb8-00bb-4561-8695-e3c74bc6e6b8] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (73 ms)
+2026-11-05 14:56:59.689 INFO  [library-service,647a7a74-90d5-461e-96b9-67cc2602abc2] c.k.l.config.RequestTraceFilter - GET /api/library/stats -> 200 (17 ms)
+2026-11-05 14:57:02.834 INFO  [library-service,d9110739-8fdf-4d33-aa52-7affeef33755] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (61 ms)
+2026-11-05 14:57:18.563 INFO  [library-service,328922bf-1612-427e-bb31-fdf99e40097f] c.k.l.config.RequestTraceFilter - GET /api/library/by-content/SERIES/63 -> 404 (11 ms)
+2026-11-05 14:57:20.696 INFO  [library-service,594d9efe-7241-4c56-b41b-4145219afa62] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (62 ms)
+2026-11-05 14:57:25.976 INFO  [library-service,0f975bbe-7c0b-4ae2-9965-486095f67af3] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (57 ms)
+2026-11-05 14:58:03.517 INFO  [library-service,2558b103-6f46-4ffa-9f0f-f7695f7eeaf3] c.k.l.config.RequestTraceFilter - GET /api/library/by-content/SERIES/64 -> 404 (11 ms)
+2026-11-05 14:58:05.784 INFO  [library-service,8ba29cc3-5447-4f0b-ad06-3ef1c61859a4] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (58 ms)
+2026-11-05 14:59:11.749 INFO  [library-service,42d52abc-ce2a-4da1-bca5-d110bb5c1b5a] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (55 ms)
+2026-11-05 14:59:35.792 INFO  [library-service,39b7b299-4886-458e-b08d-5ba6edc35596] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (10 ms)
+2026-11-05 14:59:35.825 INFO  [library-service,c77d9115-6ee3-41e4-9e83-2213f78021a5] c.k.l.config.RequestTraceFilter - GET /api/library/stats -> 200 (18 ms)
+2026-11-05 14:59:43.048 INFO  [library-service,54351d0b-4a58-4bef-8b33-a05344d6c3e9] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (11 ms)
+2026-11-05 15:00:48.852 INFO  [library-service,c4f4e422-1b0a-458f-8b6a-578860161532] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (10 ms)
+2026-11-05 15:00:52.202 INFO  [library-service,917b6499-f3a9-43af-bfd3-f3379ece41d7] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (11 ms)
+2026-11-05 15:00:56.760 INFO  [library-service,cf55c75b-ddaf-4757-b7c4-224270240911] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (8 ms)
+2026-11-05 15:00:59.094 INFO  [library-service,ee797145-a9de-46a4-8125-e7943fb9bdf3] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (11 ms)
+2026-11-05 15:01:03.311 INFO  [library-service,98ab4064-b753-425d-a070-d4c76b69e284] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (9 ms)
+2026-11-05 15:01:06.651 INFO  [library-service,c8fb0059-217f-4a67-9791-0c6057773133] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (10 ms)
+2026-11-05 15:01:15.963 INFO  [library-service,5002e12b-6078-457d-975c-a16c58b76335] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (9 ms)
+2026-11-05 15:01:25.464 INFO  [library-service,926734bd-29c4-4500-b633-bcc2b5ccf9ca] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (8 ms)
+2026-11-05 15:01:28.664 INFO  [library-service,97b21f7e-9514-4c00-91d3-1ac1b1690449] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (10 ms)
+2026-11-05 15:01:39.664 INFO  [library-service,5e151e6d-3eea-4b79-b759-3e97da44c8b9] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (10 ms)
+2026-11-05 15:03:04.311 INFO  [library-service,30cf6e36-c89d-4914-a5da-a6311e5beb38] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (58 ms)
+2026-11-05 15:03:04.339 INFO  [library-service,4a838230-1b57-4198-970c-64c89b4a5412] c.k.l.config.RequestTraceFilter - GET /api/library/stats -> 200 (15 ms)
+2026-11-05 15:03:11.276 INFO  [library-service,3b1a834d-e543-4d7e-b0b7-5821013e72cd] c.k.library.service.LibraryService - Îáíîâë¸í ïğîãğåññ id=21 userId=1 status=COMPLETED S1E9
+2026-11-05 15:03:11.297 INFO  [library-service,3b1a834d-e543-4d7e-b0b7-5821013e72cd] c.k.l.config.RequestTraceFilter - PATCH /api/library/21/progress -> 200 (49 ms)
+2026-11-05 15:03:11.378 INFO  [library-service,bf68f467-a7a6-439d-9652-036b73a5920f] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (52 ms)
+2026-11-05 15:03:11.407 INFO  [library-service,3ac266ec-08ed-4a30-bcfe-10b7a5fd621f] c.k.l.config.RequestTraceFilter - GET /api/library/stats -> 200 (16 ms)
+2026-11-05 15:03:15.090 INFO  [library-service,96591fbe-0f4c-41bc-9434-3294dfb5abf0] c.k.library.service.LibraryService - Óäàëåíà çàïèñü äíåâíèêà id=22 userId=1
+2026-11-05 15:03:15.102 INFO  [library-service,96591fbe-0f4c-41bc-9434-3294dfb5abf0] c.k.l.config.RequestTraceFilter - DELETE /api/library/22 -> 204 (19 ms)
+2026-11-05 15:03:15.164 INFO  [library-service,c66a6fe6-5f78-4926-9fe7-64e41e18e86f] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (32 ms)
+2026-11-05 15:03:15.192 INFO  [library-service,ffd39d29-309f-433a-8aeb-e8b3931334f9] c.k.l.config.RequestTraceFilter - GET /api/library/stats -> 200 (15 ms)
+2026-11-05 15:03:17.101 INFO  [library-service,3220a9ed-d2a3-4f96-81b4-0bc728938454] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (34 ms)
+2026-11-05 15:03:24.947 INFO  [library-service,f067c707-65a0-4f6e-b2bf-fd9bbb55df14] c.k.l.config.RequestTraceFilter - GET /api/library/by-content/SERIES/64 -> 404 (10 ms)
+2026-11-05 15:03:26.783 INFO  [library-service,b38a2b88-59b7-4a41-85fc-416ca3d68015] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (34 ms)
+2026-11-05 15:03:28.547 INFO  [library-service,59f58d55-f07a-474b-83e8-372425ba44ce] c.k.l.config.RequestTraceFilter - GET /api/library/by-content/SERIES/54 -> 200 (26 ms)
+2026-11-05 15:03:36.708 INFO  [library-service,572fc242-d67e-42b4-8692-a4476f8061d8] c.k.l.config.RequestTraceFilter - GET /api/library/by-content/SERIES/54 -> 200 (27 ms)
+2026-11-05 15:03:39.454 INFO  [library-service,64b9cd54-33fd-4049-b486-eb755ea93647] c.k.l.config.RequestTraceFilter - GET /api/library/by-content/SERIES/54 -> 200 (26 ms)
+2026-11-05 15:03:43.057 INFO  [library-service,4fb72f44-0316-4fba-a5e8-824b40ded12b] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (32 ms)
+2026-11-05 15:03:45.891 INFO  [library-service,e8dfb76e-ef0d-4027-9094-3894447eac35] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (32 ms)
+2026-11-05 15:04:37.018 INFO  [library-service,41782163-2c9c-4b5a-96c0-2ef35be0b5e5] c.k.l.config.RequestTraceFilter - GET /api/library/by-content/SERIES/65 -> 404 (9 ms)
+2026-11-05 15:04:38.273 INFO  [library-service,d93b514f-3b2f-48d1-8ca3-49352226208b] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (32 ms)
+2026-11-05 15:05:28.389 INFO  [library-service,23305669-515d-4245-9f54-d60e4b175e46] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (8 ms)
+2026-11-05 15:05:28.417 INFO  [library-service,1cd001bd-09c6-4be1-b960-3b8da13ca177] c.k.l.config.RequestTraceFilter - GET /api/library/stats -> 200 (16 ms)
+2026-11-05 15:05:31.272 INFO  [library-service,6756d5c7-974d-41a3-8d1f-5e65bbc31136] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (10 ms)
+2026-11-05 15:05:43.735 INFO  [library-service,6712507c-b5c3-44d3-b049-c003d8cb8bb9] c.k.l.config.RequestTraceFilter - GET /api/library -> 200 (10 ms)

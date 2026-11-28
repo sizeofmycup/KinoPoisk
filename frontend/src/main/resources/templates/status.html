@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Мониторинг сервисов', ~{::content})}">
+<body>
+<th:block th:fragment="content">
+
+    <section class="section" data-page="status">
+        <h1 class="section-title">Мониторинг сервисов</h1>
+        <p class="muted">
+            Состояние сервисов платформы по данным Spring Boot Actuator.
+        </p>
+
+        <div class="card" style="overflow-x:auto">
+            <table>
+                <thead>
+                <tr>
+                    <th>Сервис</th>
+                    <th>Статус</th>
+                    <th>Отклик</th>
+                    <th>Документация / интерфейс</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="item : ${statuses}">
+                    <td><b th:text="${item.key}">Сервис</b></td>
+                    <td>
+                        <span class="status-dot" th:classappend="${item.value.up} ? 'up' : 'down'"></span>
+                        <span th:class="${item.value.cssClass}"
+                              th:text="${item.value.status}">UP</span>
+                    </td>
+                    <td th:text="${item.value.responseTimeMs} + ' мс'">0 мс</td>
+                    <td>
+                        <a th:href="${item.value.docsUrl}" target="_blank" rel="noopener">Открыть</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="notice">
+            Если какой-то сервис отмечен как DOWN — убедитесь, что он запущен.
+            Порядок запуска: Config Server → Discovery Server → сервисы → API Gateway → Frontend.
+        </div>
+    </section>
+
+</th:block>
+</body>
+</html>

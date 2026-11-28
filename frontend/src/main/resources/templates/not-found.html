@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Ошибка', ~{::content})}">
+<body>
+<th:block th:fragment="content">
+
+    <div class="card empty-state" style="margin-top:40px">
+        <h2>Что-то пошло не так</h2>
+        <p th:text="${message != null ? message : 'Запрошенная страница недоступна.'}">
+            Запрошенная страница недоступна.
+        </p>
+        <p>
+            <a class="btn" th:href="@{/catalog}">Вернуться в каталог</a>
+            <a class="btn btn-secondary" th:href="@{/status}" th:if="${user != null and user.role == 'ADMIN'}">Проверить состояние сервисов</a>
+        </p>
+    </div>
+
+</th:block>
+</body>
+</html>

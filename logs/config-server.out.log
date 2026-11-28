@@ -1,0 +1,78 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-11-05 14:47:35.321 INFO  [config-server,] c.k.c.ConfigServerApplication - Starting ConfigServerApplication v1.0.0 using Java 24.0.2 with PID 11364 (C:\Users\krator\IdeaProjects\KinoPoisk\config-server\target\config-server-1.0.0.jar started by krator in C:\Users\krator\IdeaProjects\KinoPoisk)
+2026-11-05 14:47:35.333 DEBUG [config-server,] c.k.c.ConfigServerApplication - Running with Spring Boot v4.0.6, Spring v7.0.7
+2026-11-05 14:47:35.335 INFO  [config-server,] c.k.c.ConfigServerApplication - The following 1 profile is active: "native"
+2026-11-05 14:47:39.365 INFO  [config-server,] o.s.cloud.context.scope.GenericScope - BeanFactory id=13b274ba-0c26-3040-9eaa-1cce1338933f
+2026-11-05 14:47:40.401 INFO  [config-server,] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8888 (http)
+2026-11-05 14:47:40.454 INFO  [config-server,] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-11-05 14:47:40.456 INFO  [config-server,] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-11-05 14:47:40.555 INFO  [config-server,] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 5073 ms
+2026-11-05 14:47:44.735 INFO  [config-server,] o.s.cloud.commons.util.InetUtils - Cannot determine local hostname
+2026-11-05 14:47:46.362 INFO  [config-server,] o.s.cloud.commons.util.InetUtils - Cannot determine local hostname
+2026-11-05 14:47:46.409 INFO  [config-server,] o.s.c.n.e.c.DiscoveryClientOptionalArgsConfiguration - Eureka HTTP Client uses RestClient.
+2026-11-05 14:47:46.865 WARN  [config-server,] o.s.c.l.c.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-11-05 14:47:46.883 INFO  [config-server,] o.s.b.a.e.web.EndpointLinksResolver - Exposing 6 endpoints beneath base path '/actuator'
+2026-11-05 14:47:47.054 INFO  [config-server,] o.s.c.n.eureka.InstanceInfoFactory - Setting initial instance status as: STARTING
+2026-11-05 14:47:47.136 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - Initializing Eureka in region us-east-1
+2026-11-05 14:47:47.152 INFO  [config-server,] c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-11-05 14:47:47.187 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - Disable delta property : false
+2026-11-05 14:47:47.188 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - Single vip registry refresh property : null
+2026-11-05 14:47:47.189 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - Force full registry fetch : false
+2026-11-05 14:47:47.190 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - Application is null : false
+2026-11-05 14:47:47.190 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - Registered Applications size is zero : true
+2026-11-05 14:47:47.191 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - Application version is -1: true
+2026-11-05 14:47:47.191 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - Getting all instance registry info from the eureka server
+2026-11-05 14:47:48.476 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - The response status is 200
+2026-11-05 14:47:48.488 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - Starting heartbeat executor: renew interval is: 30
+2026-11-05 14:47:48.494 INFO  [config-server,] c.n.discovery.InstanceInfoReplicator - InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-11-05 14:47:48.499 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - Discovery Client initialized at timestamp 1793879268497 with initial instances count: 0
+2026-11-05 14:47:48.509 INFO  [config-server,] o.s.c.n.e.s.EurekaServiceRegistry - Registering application CONFIG-SERVER with eureka with status UP
+2026-11-05 14:47:48.511 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - Saw local status change event StatusChangeEvent [timestamp=1793879268511, current=UP, previous=STARTING]
+2026-11-05 14:47:48.516 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - DiscoveryClient_CONFIG-SERVER/localhost:config-server:8888: registering service...
+2026-11-05 14:47:48.559 INFO  [config-server,] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8888 (http) with context path '/'
+2026-11-05 14:47:48.563 INFO  [config-server,] o.s.c.n.e.s.EurekaAutoServiceRegistration - Updating port to 8888
+2026-11-05 14:47:48.867 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - DiscoveryClient_CONFIG-SERVER/localhost:config-server:8888 - registration status: 204
+2026-11-05 14:47:48.937 INFO  [config-server,] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-05 14:47:48.939 INFO  [config-server,] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-11-05 14:47:48.944 INFO  [config-server,] o.s.web.servlet.DispatcherServlet - Completed initialization in 5 ms
+2026-11-05 14:47:49.134 INFO  [config-server,] o.s.c.c.s.e.NativeEnvironmentRepository - Adding property source: Config resource 'class path resource [configs/application.yml]' via location 'classpath:/configs/'
+2026-11-05 14:47:49.576 INFO  [config-server,] o.s.cloud.commons.util.InetUtils - Cannot determine local hostname
+2026-11-05 14:47:49.620 INFO  [config-server,] c.k.c.ConfigServerApplication - Started ConfigServerApplication in 17.065 seconds (process running for 18.752)
+2026-11-05 14:47:49.816 WARN  [config-server,] o.s.c.events.SpringDocAppInitializer - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-05 14:47:49.823 WARN  [config-server,] o.s.c.events.SpringDocAppInitializer - SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-11-05 14:47:52.421 INFO  [config-server,] o.s.c.c.s.e.NativeEnvironmentRepository - Adding property source: Config resource 'class path resource [configs/application.yml]' via location 'classpath:/configs/'
+2026-11-05 14:47:58.905 INFO  [config-server,] o.s.c.c.s.e.NativeEnvironmentRepository - Adding property source: Config resource 'class path resource [configs/catalog-service.yml]' via location 'classpath:/configs/'
+2026-11-05 14:47:58.905 INFO  [config-server,] o.s.c.c.s.e.NativeEnvironmentRepository - Adding property source: Config resource 'class path resource [configs/user-service.yml]' via location 'classpath:/configs/'
+2026-11-05 14:47:58.905 INFO  [config-server,] o.s.c.c.s.e.NativeEnvironmentRepository - Adding property source: Config resource 'class path resource [configs/review-service.yml]' via location 'classpath:/configs/'
+2026-11-05 14:47:58.906 INFO  [config-server,] o.s.c.c.s.e.NativeEnvironmentRepository - Adding property source: Config resource 'class path resource [configs/application.yml]' via location 'classpath:/configs/'
+2026-11-05 14:47:58.907 INFO  [config-server,] o.s.c.c.s.e.NativeEnvironmentRepository - Adding property source: Config resource 'class path resource [configs/application.yml]' via location 'classpath:/configs/'
+2026-11-05 14:47:58.907 INFO  [config-server,] o.s.c.c.s.e.NativeEnvironmentRepository - Adding property source: Config resource 'class path resource [configs/application.yml]' via location 'classpath:/configs/'
+2026-11-05 14:47:59.179 INFO  [config-server,] o.s.c.c.s.e.NativeEnvironmentRepository - Adding property source: Config resource 'class path resource [configs/library-service.yml]' via location 'classpath:/configs/'
+2026-11-05 14:47:59.192 INFO  [config-server,] o.s.c.c.s.e.NativeEnvironmentRepository - Adding property source: Config resource 'class path resource [configs/application.yml]' via location 'classpath:/configs/'
+2026-11-05 14:48:18.493 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - Disable delta property : false
+2026-11-05 14:48:18.500 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - Single vip registry refresh property : null
+2026-11-05 14:48:18.501 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - Force full registry fetch : false
+2026-11-05 14:48:18.502 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - Application is null : false
+2026-11-05 14:48:18.502 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - Registered Applications size is zero : true
+2026-11-05 14:48:18.503 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - Application version is -1: false
+2026-11-05 14:48:18.503 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - Getting all instance registry info from the eureka server
+2026-11-05 14:48:18.561 INFO  [config-server,] c.netflix.discovery.DiscoveryClient - The response status is 200
+2026-11-05 14:48:43.441 INFO  [config-server,] o.s.c.c.s.e.NativeEnvironmentRepository - Adding property source: Config resource 'class path resource [configs/api-gateway.yml]' via location 'classpath:/configs/'
+2026-11-05 14:48:43.448 INFO  [config-server,] o.s.c.c.s.e.NativeEnvironmentRepository - Adding property source: Config resource 'class path resource [configs/application.yml]' via location 'classpath:/configs/'
+2026-11-05 14:52:47.198 INFO  [config-server,] c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-11-05 14:57:29.073 INFO  [config-server,] o.s.c.c.s.e.NativeEnvironmentRepository - Adding property source: Config resource 'class path resource [configs/application.yml]' via location 'classpath:/configs/'
+2026-11-05 14:57:47.207 INFO  [config-server,] c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-11-05 14:58:10.265 INFO  [config-server,] o.s.c.c.s.e.NativeEnvironmentRepository - Adding property source: Config resource 'class path resource [configs/application.yml]' via location 'classpath:/configs/'
+2026-11-05 15:02:47.209 INFO  [config-server,] c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-11-05 15:03:47.760 INFO  [config-server,] o.s.c.c.s.e.NativeEnvironmentRepository - Adding property source: Config resource 'class path resource [configs/application.yml]' via location 'classpath:/configs/'
+2026-11-05 15:07:47.217 INFO  [config-server,] c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-11-05 15:12:47.225 INFO  [config-server,] c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration

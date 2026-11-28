@@ -1,0 +1,13 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: api-gateway
+  config:
+    import: optional:configserver:http://localhost:8888
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:kinopoisk-super-secret-key-for-jwt-hs256-signing-2026-change-me}
+    issuer: kinopoisk-user-service

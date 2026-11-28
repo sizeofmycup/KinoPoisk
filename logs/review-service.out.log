@@ -1,0 +1,204 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-11-05 14:48:01.028 INFO  [review-service,] c.k.review.ReviewServiceApplication - Starting ReviewServiceApplication v1.0.0 using Java 24.0.2 with PID 4540 (C:\Users\krator\IdeaProjects\KinoPoisk\review-service\target\review-service-1.0.0.jar started by krator in C:\Users\krator\IdeaProjects\KinoPoisk)
+2026-11-05 14:48:01.041 INFO  [review-service,] c.k.review.ReviewServiceApplication - No active profile set, falling back to 1 default profile: "default"
+2026-11-05 14:48:01.233 INFO  [review-service,] o.s.c.c.c.ConfigServerConfigDataLoader - Fetching config from server at : http://localhost:8888
+2026-11-05 14:48:01.242 INFO  [review-service,] o.s.c.c.c.ConfigServerConfigDataLoader - Located environment: name=review-service, profiles=[default], label=null, version=null, state=null
+2026-11-05 14:48:05.809 INFO  [review-service,] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-05 14:48:06.576 INFO  [review-service,] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 716 ms. Found 1 JPA repository interface.
+2026-11-05 14:48:08.423 INFO  [review-service,] o.s.cloud.context.scope.GenericScope - BeanFactory id=d95c0daf-d5c3-32b2-882a-04b2a30bf0c1
+2026-11-05 14:48:10.428 INFO  [review-service,] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8085 (http)
+2026-11-05 14:48:10.506 INFO  [review-service,] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-11-05 14:48:10.508 INFO  [review-service,] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-11-05 14:48:10.643 INFO  [review-service,] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 9389 ms
+2026-11-05 14:48:12.794 INFO  [review-service,] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-11-05 14:48:13.573 INFO  [review-service,] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@126ff1a1
+2026-11-05 14:48:13.580 INFO  [review-service,] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-11-05 14:48:13.648 INFO  [review-service,] org.flywaydb.core.FlywayExecutor - Environment: default
+2026-11-05 14:48:13.651 INFO  [review-service,] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql:******** (PostgreSQL 18.3)
+2026-11-05 14:48:13.958 INFO  [review-service,] o.f.core.internal.command.DbValidate - Successfully validated 2 migrations (execution time 00:00.112s)
+2026-11-05 14:48:13.998 INFO  [review-service,] o.f.core.internal.command.DbMigrate - Current version of schema "public": 2
+2026-11-05 14:48:14.011 INFO  [review-service,] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+2026-11-05 14:48:14.316 INFO  [review-service,] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-05 14:48:14.519 INFO  [review-service,] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.2.12.Final
+2026-11-05 14:48:16.711 INFO  [review-service,] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-05 14:48:16.992 INFO  [review-service,] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/kinopoisk_reviews]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.3
+	Default catalog/schema: kinopoisk_reviews/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-05 14:48:19.610 INFO  [review-service,] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-05 14:48:19.747 INFO  [review-service,] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-05 14:48:19.973 INFO  [review-service,] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-05 14:48:26.381 INFO  [review-service,] o.s.cloud.commons.util.InetUtils - Cannot determine local hostname
+2026-11-05 14:48:28.061 INFO  [review-service,] o.s.cloud.commons.util.InetUtils - Cannot determine local hostname
+2026-11-05 14:48:28.115 INFO  [review-service,] o.s.c.n.e.c.DiscoveryClientOptionalArgsConfiguration - Eureka HTTP Client uses RestClient.
+2026-11-05 14:48:28.272 WARN  [review-service,] o.s.c.l.c.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-11-05 14:48:28.294 INFO  [review-service,] o.s.b.a.e.web.EndpointLinksResolver - Exposing 6 endpoints beneath base path '/actuator'
+2026-11-05 14:48:28.522 INFO  [review-service,] o.s.c.n.eureka.InstanceInfoFactory - Setting initial instance status as: STARTING
+2026-11-05 14:48:29.687 INFO  [review-service,] o.s.c.n.e.s.EurekaServiceRegistry - Registering application REVIEW-SERVICE with eureka with status UP
+2026-11-05 14:48:29.758 INFO  [review-service,] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8085 (http) with context path '/'
+2026-11-05 14:48:29.761 INFO  [review-service,] o.s.c.n.e.s.EurekaAutoServiceRegistration - Updating port to 8085
+2026-11-05 14:48:30.772 INFO  [review-service,] o.s.cloud.commons.util.InetUtils - Cannot determine local hostname
+2026-11-05 14:48:30.810 INFO  [review-service,] c.k.review.ReviewServiceApplication - Started ReviewServiceApplication in 35.348 seconds (process running for 38.16)
+2026-11-05 14:48:31.028 WARN  [review-service,] o.s.c.events.SpringDocAppInitializer - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-05 14:48:31.029 WARN  [review-service,] o.s.c.events.SpringDocAppInitializer - SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-11-05 14:48:36.778 INFO  [review-service,] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-05 14:48:36.785 INFO  [review-service,] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-11-05 14:48:36.790 INFO  [review-service,] o.s.web.servlet.DispatcherServlet - Completed initialization in 4 ms
+2026-11-05 14:50:17.332 INFO  [review-service,f3193fa9-0001-4359-bf8c-ff3758888f03] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (382 ms)
+2026-11-05 14:50:17.332 INFO  [review-service,87e7e186-510e-4f23-b4e1-3f79398b97a0] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (382 ms)
+2026-11-05 14:50:17.386 INFO  [review-service,34ab79f3-03e9-4bea-b87a-e79445719230] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (12 ms)
+2026-11-05 14:50:17.386 INFO  [review-service,4e5d4b72-2d66-4d73-8c1f-453b770f2496] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (12 ms)
+2026-11-05 14:53:50.996 INFO  [review-service,20e79d68-80aa-48c6-ba19-d9348898b518] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/SERIES/54/rating -> 200 (107 ms)
+2026-11-05 14:53:51.144 WARN  [review-service,f794258a-5273-44b7-a91f-69cc850d28f6] o.s.d.w.c.SpringDataJackson3Configuration$PageModule$WarningLoggingModifier - Serializing PageImpl instances as-is is not supported, meaning that there is no guarantee about the stability of the resulting JSON structure!
+	For a stable JSON structure, please use Spring Data's PagedModel (globally via @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO))
+	or Spring HATEOAS and Spring Data's PagedResourcesAssembler as documented in https://docs.spring.io/spring-data/commons/reference/repositories/core-extensions.html#core.web.pageables.
+
+2026-11-05 14:53:51.174 INFO  [review-service,f794258a-5273-44b7-a91f-69cc850d28f6] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/SERIES/54 -> 200 (150 ms)
+2026-11-05 14:53:56.481 INFO  [review-service,0cc944d4-ea87-4789-be68-e428865e76bb] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (17 ms)
+2026-11-05 14:53:56.518 INFO  [review-service,e2e33ce3-2ee0-40b6-9a0f-387a51dabd5e] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (14 ms)
+2026-11-05 14:54:03.459 INFO  [review-service,1ff40250-41c2-471c-a780-42f5dcedbaee] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (15 ms)
+2026-11-05 14:54:03.494 INFO  [review-service,39922e03-5f3b-4396-8791-2be7e8e22e88] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (14 ms)
+2026-11-05 14:54:06.632 INFO  [review-service,1b1d70e5-84ad-4293-95bb-4dcbe608ee80] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (17 ms)
+2026-11-05 14:54:06.670 INFO  [review-service,69540f8f-61c6-422c-9198-96a10634fcc7] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (15 ms)
+2026-11-05 14:54:09.520 INFO  [review-service,edb6093e-9938-4d20-8da5-9163e253f0cf] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (15 ms)
+2026-11-05 14:54:13.004 INFO  [review-service,78dd910f-05dc-4d32-978c-bc3ee26024c8] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (17 ms)
+2026-11-05 14:54:13.041 INFO  [review-service,b88887d8-3ea5-441c-a1e9-172b287a5a9d] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (14 ms)
+2026-11-05 14:54:25.725 INFO  [review-service,805eb737-5d12-45e4-8f5b-470afbb0717a] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (16 ms)
+2026-11-05 14:54:38.622 INFO  [review-service,f3a8914f-18eb-4509-87be-56eb50779893] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (17 ms)
+2026-11-05 14:54:38.658 INFO  [review-service,a472c18d-d652-4fd4-b70a-d2e1af9f1da8] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (16 ms)
+2026-11-05 14:54:47.562 INFO  [review-service,25d07e5d-cb83-4e8f-a78c-bbad5eca1ae2] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (14 ms)
+2026-11-05 14:54:57.688 INFO  [review-service,59cd16f9-8d87-4cf9-a56b-c4776e1e9afe] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (15 ms)
+2026-11-05 14:54:57.722 INFO  [review-service,046fa26b-e64f-4c68-825f-017d4d22a34c] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (14 ms)
+2026-11-05 14:55:02.312 INFO  [review-service,1357d049-523c-4a49-adb2-02982169614b] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (16 ms)
+2026-11-05 14:55:46.295 INFO  [review-service,59c31e6a-55ff-40dd-938d-8075d50c080d] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (16 ms)
+2026-11-05 14:55:46.331 INFO  [review-service,71b43522-8c34-4375-b6dc-6c840a93b0ef] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (16 ms)
+2026-11-05 14:55:48.077 INFO  [review-service,c8fc0423-598e-471a-a155-53728127b11b] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/MOVIE/26/rating -> 200 (15 ms)
+2026-11-05 14:55:48.110 INFO  [review-service,c345294f-035e-4802-ba79-c8a506e72959] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/MOVIE/26 -> 200 (14 ms)
+2026-11-05 14:55:48.276 INFO  [review-service,c1c7f75d-79ca-4299-84fa-480082bc8268] c.k.review.config.RequestTraceFilter - GET /api/reviews/me/content/MOVIE/26 -> 404 (51 ms)
+2026-11-05 14:55:56.843 INFO  [review-service,52cac3dc-5ca0-442a-96bb-ec3c050b3290] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/MOVIE/26/rating -> 200 (15 ms)
+2026-11-05 14:55:56.878 INFO  [review-service,369350a5-e980-46b1-8382-c538d189ee9d] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/MOVIE/26 -> 200 (17 ms)
+2026-11-05 14:55:56.966 INFO  [review-service,24ef55dc-3a37-401d-ad42-f99b30de6dd2] c.k.review.config.RequestTraceFilter - GET /api/reviews/me/content/MOVIE/26 -> 404 (12 ms)
+2026-11-05 14:56:04.234 INFO  [review-service,ad6a01f7-130e-44a4-b8f2-61bf62bbbdfc] c.k.review.service.ReviewService - Ñîçäàí îòçûâ id=389 userId=18 content=MOVIE id=26 rating=6
+2026-11-05 14:56:04.268 INFO  [review-service,ad6a01f7-130e-44a4-b8f2-61bf62bbbdfc] c.k.review.config.RequestTraceFilter - POST /api/reviews/upsert -> 200 (377 ms)
+2026-11-05 14:56:04.351 INFO  [review-service,b1618a08-ca22-4cbd-8698-4d83fb8b9a85] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/MOVIE/26/rating -> 200 (15 ms)
+2026-11-05 14:56:04.383 INFO  [review-service,6a012334-4a64-450a-96f4-749e65adfbc8] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/MOVIE/26 -> 200 (16 ms)
+2026-11-05 14:56:04.465 INFO  [review-service,35fca583-6762-4e5b-a891-1df397b72038] c.k.review.config.RequestTraceFilter - GET /api/reviews/me/content/MOVIE/26 -> 200 (11 ms)
+2026-11-05 14:56:08.337 INFO  [review-service,717be386-c4fa-405b-9e9c-ca44b4b38fa1] c.k.review.service.ReviewService - Óäàë¸í îòçûâ id=389 userId=18
+2026-11-05 14:56:08.355 INFO  [review-service,717be386-c4fa-405b-9e9c-ca44b4b38fa1] c.k.review.config.RequestTraceFilter - DELETE /api/reviews/389 -> 204 (46 ms)
+2026-11-05 14:56:08.407 INFO  [review-service,a395d973-4797-4ba7-8ed9-a71b8d9d73b9] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/MOVIE/26/rating -> 200 (9 ms)
+2026-11-05 14:56:08.426 INFO  [review-service,dcbc6fa2-08dd-4d06-a1e9-d8232b082908] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/MOVIE/26 -> 200 (9 ms)
+2026-11-05 14:56:08.479 INFO  [review-service,3e27d3c0-fca1-4309-abe4-c9f3039c7753] c.k.review.config.RequestTraceFilter - GET /api/reviews/me/content/MOVIE/26 -> 404 (6 ms)
+2026-11-05 14:56:23.177 INFO  [review-service,d8331441-78b1-454f-90ac-27f8ecf959a1] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (14 ms)
+2026-11-05 14:56:23.210 INFO  [review-service,6584ee53-58db-4b9e-afe5-22d0f377333a] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (14 ms)
+2026-11-05 14:56:33.331 INFO  [review-service,dc9ed80b-d85b-4c18-b10c-468edf3a7a6c] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/SERIES/54/rating -> 200 (12 ms)
+2026-11-05 14:56:33.356 INFO  [review-service,f9817483-f6e7-4414-8d34-8938bd7b7782] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/SERIES/54 -> 200 (11 ms)
+2026-11-05 14:56:33.406 INFO  [review-service,b976807c-09ae-4b8e-9ffc-89c4552f21ab] c.k.review.config.RequestTraceFilter - GET /api/reviews/me/content/SERIES/54 -> 404 (9 ms)
+2026-11-05 14:56:46.710 INFO  [review-service,1a136225-f3a7-4125-a8fc-051296b21512] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (16 ms)
+2026-11-05 14:56:46.738 INFO  [review-service,19a9a843-32e9-43c9-883a-26d89344e049] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (13 ms)
+2026-11-05 14:57:02.700 INFO  [review-service,15e7e876-bdab-4d12-b3b1-54f77a88fe74] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (14 ms)
+2026-11-05 14:57:02.728 INFO  [review-service,ec19d9a2-7d41-4e59-8a33-aaa227cb9567] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (13 ms)
+2026-11-05 14:57:18.509 INFO  [review-service,2d3c68de-ea20-4484-98bf-340930ca24f5] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/SERIES/63/rating -> 200 (12 ms)
+2026-11-05 14:57:18.534 INFO  [review-service,10c54520-4d7c-4c04-9c16-ea64a4439699] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/SERIES/63 -> 200 (11 ms)
+2026-11-05 14:57:18.590 INFO  [review-service,c05a9886-851c-40ea-9d4d-55b47e02ee48] c.k.review.config.RequestTraceFilter - GET /api/reviews/me/content/SERIES/63 -> 404 (11 ms)
+2026-11-05 14:57:20.561 INFO  [review-service,55d8280f-b6ee-49a0-a347-47e478790062] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (15 ms)
+2026-11-05 14:57:20.591 INFO  [review-service,f9146d20-a6fc-4dcd-abe7-e34cb2a0633e] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (15 ms)
+2026-11-05 14:57:25.850 INFO  [review-service,be8c4aca-e5e3-4cec-9af6-975d4cbd2a40] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (15 ms)
+2026-11-05 14:57:25.878 INFO  [review-service,302f52eb-44e5-4ac6-abd5-2e8136b247fd] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (13 ms)
+2026-11-05 14:58:03.462 INFO  [review-service,cccb3752-390d-42ae-ad33-1aa5be0c4a51] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/SERIES/64/rating -> 200 (14 ms)
+2026-11-05 14:58:03.488 INFO  [review-service,f92ee76f-51aa-4bab-b125-16f5725fa69d] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/SERIES/64 -> 200 (10 ms)
+2026-11-05 14:58:03.546 INFO  [review-service,18ec5024-9c36-42bb-9970-48146406541b] c.k.review.config.RequestTraceFilter - GET /api/reviews/me/content/SERIES/64 -> 404 (10 ms)
+2026-11-05 14:58:05.657 INFO  [review-service,e36870a3-f1f7-4c3a-aaa6-1c23f4a22a91] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (14 ms)
+2026-11-05 14:58:05.684 INFO  [review-service,1e9c61d9-cce5-4d69-a42b-f71c207a96fc] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (13 ms)
+2026-11-05 14:59:11.631 INFO  [review-service,81b7cab5-9ef3-42c8-81ab-89db9b27db1c] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (12 ms)
+2026-11-05 14:59:11.654 INFO  [review-service,885ffabe-018f-47cd-b4de-5eb340b4e2ef] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (10 ms)
+2026-11-05 14:59:23.706 INFO  [review-service,cfd30bfc-9143-4f19-9a6e-8a14271731eb] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (14 ms)
+2026-11-05 14:59:23.732 INFO  [review-service,2e8d7631-a61d-4c16-914e-208cf62ea6ec] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (12 ms)
+2026-11-05 14:59:42.968 INFO  [review-service,866ab584-1f8d-4b19-b340-6abc692b956e] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (14 ms)
+2026-11-05 14:59:42.995 INFO  [review-service,963fd315-56d7-44f0-b985-fab538dc6f3e] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (13 ms)
+2026-11-05 15:00:48.773 INFO  [review-service,588ddd04-88de-42d5-9bec-70800779743b] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (18 ms)
+2026-11-05 15:00:48.800 INFO  [review-service,002eaa20-33b4-4b61-bac8-e420a261c553] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (13 ms)
+2026-11-05 15:00:52.148 INFO  [review-service,ef1e0ffa-4e6a-4125-829b-845237d3b403] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (11 ms)
+2026-11-05 15:00:56.708 INFO  [review-service,7eeea2ac-1a50-4e59-8ab6-478d3cbe257f] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (12 ms)
+2026-11-05 15:00:59.018 INFO  [review-service,72b2d575-7604-4954-9fcf-5ed803a51ba2] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (14 ms)
+2026-11-05 15:00:59.045 INFO  [review-service,7b7c4d8d-3f4f-44f8-acab-ae4caea05176] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (13 ms)
+2026-11-05 15:01:03.261 INFO  [review-service,e31d6080-0ca2-4466-96d3-a907969643fa] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (13 ms)
+2026-11-05 15:01:06.600 INFO  [review-service,566eb554-b80a-4a63-9007-f35c56ec1f84] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (16 ms)
+2026-11-05 15:01:15.887 INFO  [review-service,8710c0e8-afaf-4500-9655-338356b94483] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (15 ms)
+2026-11-05 15:01:15.914 INFO  [review-service,7529a9ad-ac73-4411-aac1-b596d555e602] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (12 ms)
+2026-11-05 15:01:25.384 INFO  [review-service,394909f4-1a85-43de-9906-0fc5008d89d4] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (14 ms)
+2026-11-05 15:01:25.412 INFO  [review-service,fcc00e25-136a-4568-a8da-30ec9037506b] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (11 ms)
+2026-11-05 15:01:28.588 INFO  [review-service,55783005-6bea-4f0d-95e0-81b909ecf201] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (13 ms)
+2026-11-05 15:01:28.614 INFO  [review-service,ba0c2b64-6456-49aa-986d-2630b58c9591] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (12 ms)
+2026-11-05 15:01:39.600 INFO  [review-service,7c022f11-98b0-4843-a763-e638f3d9e7cb] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (10 ms)
+2026-11-05 15:01:39.620 INFO  [review-service,5f8ad0b4-21a8-4a24-ab54-c5cf3b05e2c7] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (9 ms)
+2026-11-05 15:01:41.423 INFO  [review-service,631f0d13-622e-456d-a37f-42c410252b4f] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (11 ms)
+2026-11-05 15:01:41.445 INFO  [review-service,25b81350-5028-4c40-81aa-0e9a0efa80db] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (11 ms)
+2026-11-05 15:02:14.174 INFO  [review-service,41d3b377-e4a8-4421-959a-a72ba5dafc5c] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (15 ms)
+2026-11-05 15:02:14.199 INFO  [review-service,314e5c37-60c6-471f-a366-61ed91a6fa7e] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (12 ms)
+2026-11-05 15:02:17.396 INFO  [review-service,05fd5ef1-0464-4fef-8365-16f6576b4ab3] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (13 ms)
+2026-11-05 15:02:20.792 INFO  [review-service,6cafd36a-84c1-41d7-8362-335a7b8beb06] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (14 ms)
+2026-11-05 15:02:25.585 INFO  [review-service,e9e0c378-ec6d-4cd5-b9ae-711b26142c54] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (13 ms)
+2026-11-05 15:02:25.611 INFO  [review-service,8a0a0c2d-fb11-4248-ad0c-8e5279005fe1] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (12 ms)
+2026-11-05 15:02:28.626 INFO  [review-service,9d5e016b-a27b-43ea-b17f-9cf7611470c4] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (12 ms)
+2026-11-05 15:02:33.041 INFO  [review-service,063a4377-51b2-4b28-91e4-fc670f704bdf] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (14 ms)
+2026-11-05 15:02:33.065 INFO  [review-service,3387d3f8-f0d2-4727-b3b3-3829c08cc236] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (12 ms)
+2026-11-05 15:02:38.492 INFO  [review-service,43084f39-84b5-4295-a11e-032f2c35f272] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (11 ms)
+2026-11-05 15:02:38.516 INFO  [review-service,05b70b8b-2e1e-4701-a06d-116d276e8ea5] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (12 ms)
+2026-11-05 15:02:40.169 INFO  [review-service,b394daa8-fc9f-433c-999d-f5045f5e5327] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (12 ms)
+2026-11-05 15:02:40.194 INFO  [review-service,97b490e3-e20e-48fd-b4f6-ade36b9228c2] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (11 ms)
+2026-11-05 15:02:47.701 INFO  [review-service,498345cd-eaca-4ad4-94e9-e31ee1e3da04] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (12 ms)
+2026-11-05 15:02:47.725 INFO  [review-service,ed65cf28-fbaa-4594-b9fa-3c671483efd5] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (11 ms)
+2026-11-05 15:02:52.645 INFO  [review-service,00f28efe-9589-40da-af8b-b6d3856ab251] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (12 ms)
+2026-11-05 15:02:52.669 INFO  [review-service,c86a7cb8-0553-4847-bf6a-754f4938f105] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (13 ms)
+2026-11-05 15:03:17.010 INFO  [review-service,4d47d5cb-f897-49b1-b88b-041d57147dfa] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (12 ms)
+2026-11-05 15:03:17.032 INFO  [review-service,bbf3702b-88d9-432e-ba1a-9ffea3d12fad] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (11 ms)
+2026-11-05 15:03:24.903 INFO  [review-service,73a061e0-cc01-46e6-83fb-8e2cecbbb4c8] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/SERIES/64/rating -> 200 (11 ms)
+2026-11-05 15:03:24.924 INFO  [review-service,a971ac24-36ee-47aa-ab49-f32292107ea2] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/SERIES/64 -> 200 (10 ms)
+2026-11-05 15:03:24.971 INFO  [review-service,efab8292-3d67-4f5e-bc07-1eb0ae83295d] c.k.review.config.RequestTraceFilter - GET /api/reviews/me/content/SERIES/64 -> 404 (10 ms)
+2026-11-05 15:03:26.690 INFO  [review-service,d1b54a25-17b9-4c2c-90c0-3cb99303be0f] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (14 ms)
+2026-11-05 15:03:26.713 INFO  [review-service,8b6b7b93-c33d-47b0-94c9-3a4b4dcdae8c] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (12 ms)
+2026-11-05 15:03:28.480 INFO  [review-service,1615e83a-c3a9-4cd9-ac9d-422e7fab17ca] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/SERIES/54/rating -> 200 (11 ms)
+2026-11-05 15:03:28.507 INFO  [review-service,e9ef0411-06f2-4c05-abd9-869f170b3ae9] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/SERIES/54 -> 200 (15 ms)
+2026-11-05 15:03:28.572 INFO  [review-service,a4d43655-faf1-4736-b55d-8a82ebe79720] c.k.review.config.RequestTraceFilter - GET /api/reviews/me/content/SERIES/54 -> 404 (10 ms)
+2026-11-05 15:03:36.574 INFO  [review-service,7d44c40c-f8e2-471b-a98a-3f3515cbeba5] c.k.review.service.ReviewService - Ñîçäàí îòçûâ id=390 userId=1 content=SERIES id=54 rating=5
+2026-11-05 15:03:36.580 INFO  [review-service,7d44c40c-f8e2-471b-a98a-3f3515cbeba5] c.k.review.config.RequestTraceFilter - POST /api/reviews/upsert -> 200 (24 ms)
+2026-11-05 15:03:36.642 INFO  [review-service,3bba1d71-6262-4770-9e43-b097ae18718c] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/SERIES/54/rating -> 200 (11 ms)
+2026-11-05 15:03:36.665 INFO  [review-service,f1db74fb-ee2d-443b-8531-f926c271528d] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/SERIES/54 -> 200 (11 ms)
+2026-11-05 15:03:36.734 INFO  [review-service,a55fd396-22af-4034-9058-ca71da1c3469] c.k.review.config.RequestTraceFilter - GET /api/reviews/me/content/SERIES/54 -> 200 (13 ms)
+2026-11-05 15:03:39.325 INFO  [review-service,84699887-a28e-4f35-8266-d4201b8a74bb] c.k.review.service.ReviewService - Óäàë¸í îòçûâ id=390 userId=1
+2026-11-05 15:03:39.331 INFO  [review-service,84699887-a28e-4f35-8266-d4201b8a74bb] c.k.review.config.RequestTraceFilter - DELETE /api/reviews/390 -> 204 (14 ms)
+2026-11-05 15:03:39.392 INFO  [review-service,1d488a91-b6fa-495c-8386-0ad80bf5ad3d] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/SERIES/54/rating -> 200 (14 ms)
+2026-11-05 15:03:39.414 INFO  [review-service,41b65a9a-9934-4a42-8b97-16c2ac13d919] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/SERIES/54 -> 200 (11 ms)
+2026-11-05 15:03:39.475 INFO  [review-service,b0c8412a-b796-4473-ba4b-5b2f6f4694ff] c.k.review.config.RequestTraceFilter - GET /api/reviews/me/content/SERIES/54 -> 404 (9 ms)
+2026-11-05 15:03:42.967 INFO  [review-service,c9fd8883-2fc2-4d44-b621-ed9bf12a2f26] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (11 ms)
+2026-11-05 15:03:42.989 INFO  [review-service,d77785d9-7f72-49cc-a872-e8acfbacad1e] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (10 ms)
+2026-11-05 15:03:45.799 INFO  [review-service,60124025-12ae-40aa-b009-2f4f6563151e] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (11 ms)
+2026-11-05 15:03:45.824 INFO  [review-service,474ceac1-ff91-417d-a027-e0d4845a2452] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (11 ms)
+2026-11-05 15:04:36.975 INFO  [review-service,cb6ac7bc-c9a6-462f-a9eb-38e1cba22545] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/SERIES/65/rating -> 200 (13 ms)
+2026-11-05 15:04:36.996 INFO  [review-service,c92c8ff5-3717-4708-8cff-cd13ee86d609] c.k.review.config.RequestTraceFilter - GET /api/reviews/content/SERIES/65 -> 200 (10 ms)
+2026-11-05 15:04:37.042 INFO  [review-service,1a603a80-00c8-41df-a6c8-41507ef89692] c.k.review.config.RequestTraceFilter - GET /api/reviews/me/content/SERIES/65 -> 404 (9 ms)
+2026-11-05 15:04:38.178 INFO  [review-service,ec0cf90c-4403-4f12-95bb-589d252bed23] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (12 ms)
+2026-11-05 15:04:38.200 INFO  [review-service,558f4654-0708-496a-bdfd-e989c60d4eb0] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (10 ms)
+2026-11-05 15:05:03.786 INFO  [review-service,af8ed4fa-409b-4211-81fd-76a00bd62c8a] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (13 ms)
+2026-11-05 15:05:03.811 INFO  [review-service,4f7a7750-38a1-4c01-bd12-9925a67b6c53] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (10 ms)
+2026-11-05 15:05:31.210 INFO  [review-service,a8cd9577-af88-4d1d-9108-0190dd48f978] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (10 ms)
+2026-11-05 15:05:31.230 INFO  [review-service,95428fe9-2cd8-4b8b-ab04-3e87e1e7f570] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (10 ms)
+2026-11-05 15:05:43.669 INFO  [review-service,3790be25-f5b2-42fd-b747-ffec020c6409] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (12 ms)
+2026-11-05 15:05:43.691 INFO  [review-service,6005b634-4c33-4472-9dce-1eb0fed7eb19] c.k.review.config.RequestTraceFilter - GET /api/reviews/ratings -> 200 (10 ms)

@@ -1,0 +1,87 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-11-05 14:48:01.060 INFO  [user-service,] c.k.user.UserServiceApplication - Starting UserServiceApplication v1.0.0 using Java 24.0.2 with PID 12932 (C:\Users\krator\IdeaProjects\KinoPoisk\user-service\target\user-service-1.0.0.jar started by krator in C:\Users\krator\IdeaProjects\KinoPoisk)
+2026-11-05 14:48:01.089 INFO  [user-service,] c.k.user.UserServiceApplication - No active profile set, falling back to 1 default profile: "default"
+2026-11-05 14:48:01.347 INFO  [user-service,] o.s.c.c.c.ConfigServerConfigDataLoader - Fetching config from server at : http://localhost:8888
+2026-11-05 14:48:01.354 INFO  [user-service,] o.s.c.c.c.ConfigServerConfigDataLoader - Located environment: name=user-service, profiles=[default], label=null, version=null, state=null
+2026-11-05 14:48:06.495 INFO  [user-service,] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-05 14:48:07.769 INFO  [user-service,] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 1227 ms. Found 1 JPA repository interface.
+2026-11-05 14:48:09.539 INFO  [user-service,] o.s.cloud.context.scope.GenericScope - BeanFactory id=2aaabbe6-efcb-3832-8704-2724ef0944d4
+2026-11-05 14:48:11.602 INFO  [user-service,] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+2026-11-05 14:48:11.686 INFO  [user-service,] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-11-05 14:48:11.688 INFO  [user-service,] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-11-05 14:48:11.807 INFO  [user-service,] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 10444 ms
+2026-11-05 14:48:13.773 INFO  [user-service,] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-11-05 14:48:14.437 INFO  [user-service,] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@24f2608b
+2026-11-05 14:48:14.443 INFO  [user-service,] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-11-05 14:48:14.499 INFO  [user-service,] org.flywaydb.core.FlywayExecutor - Environment: default
+2026-11-05 14:48:14.500 INFO  [user-service,] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql:******** (PostgreSQL 18.3)
+2026-11-05 14:48:14.862 INFO  [user-service,] o.f.core.internal.command.DbValidate - Successfully validated 1 migration (execution time 00:00.166s)
+2026-11-05 14:48:14.983 INFO  [user-service,] o.f.core.internal.command.DbMigrate - Current version of schema "public": 1
+2026-11-05 14:48:15.059 INFO  [user-service,] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+2026-11-05 14:48:15.458 INFO  [user-service,] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-05 14:48:15.686 INFO  [user-service,] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.2.12.Final
+2026-11-05 14:48:17.467 INFO  [user-service,] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-05 14:48:17.737 INFO  [user-service,] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/kinopoisk_users]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.3
+	Default catalog/schema: kinopoisk_users/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-05 14:48:20.447 INFO  [user-service,] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-05 14:48:20.580 INFO  [user-service,] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-05 14:48:20.834 INFO  [user-service,] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-05 14:48:22.109 WARN  [user-service,] o.s.b.s.a.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 846c5617-ece7-4ae2-aae3-627ba1f17db6
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-11-05 14:48:22.141 INFO  [user-service,] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-11-05 14:48:25.736 INFO  [user-service,] o.s.cloud.commons.util.InetUtils - Cannot determine local hostname
+2026-11-05 14:48:27.387 INFO  [user-service,] o.s.cloud.commons.util.InetUtils - Cannot determine local hostname
+2026-11-05 14:48:27.439 INFO  [user-service,] o.s.c.n.e.c.DiscoveryClientOptionalArgsConfiguration - Eureka HTTP Client uses RestClient.
+2026-11-05 14:48:27.568 WARN  [user-service,] o.s.c.l.c.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-11-05 14:48:27.583 INFO  [user-service,] o.s.b.a.e.web.EndpointLinksResolver - Exposing 6 endpoints beneath base path '/actuator'
+2026-11-05 14:48:27.817 INFO  [user-service,] o.s.c.n.eureka.InstanceInfoFactory - Setting initial instance status as: STARTING
+2026-11-05 14:48:29.021 INFO  [user-service,] o.s.c.n.e.s.EurekaServiceRegistry - Registering application USER-SERVICE with eureka with status UP
+2026-11-05 14:48:29.081 INFO  [user-service,] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path '/'
+2026-11-05 14:48:29.084 INFO  [user-service,] o.s.c.n.e.s.EurekaAutoServiceRegistration - Updating port to 8082
+2026-11-05 14:48:29.395 INFO  [user-service,] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-05 14:48:29.402 INFO  [user-service,] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-11-05 14:48:29.410 INFO  [user-service,] o.s.web.servlet.DispatcherServlet - Completed initialization in 6 ms
+2026-11-05 14:48:30.097 INFO  [user-service,] o.s.cloud.commons.util.InetUtils - Cannot determine local hostname
+2026-11-05 14:48:30.132 INFO  [user-service,] c.k.user.UserServiceApplication - Started UserServiceApplication in 34.832 seconds (process running for 37.542)
+2026-11-05 14:48:31.791 INFO  [user-service,] c.kinopoisk.user.config.UserSeeder - Äåìî-ïîëüçîâàòåëè ñèíõğîíèçèğîâàíû, ñîçäàíî: 0, âñåãî â áàçå: 13
+2026-11-05 14:48:31.802 WARN  [user-service,] o.s.c.events.SpringDocAppInitializer - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-05 14:48:31.803 WARN  [user-service,] o.s.c.events.SpringDocAppInitializer - SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-11-05 14:55:29.682 INFO  [user-service,62ac72d2-ca85-41be-a39f-29daf3702e9b] c.kinopoisk.user.service.UserService - Çàğåãèñòğèğîâàí íîâûé ïîëüçîâàòåëü id=18 username=qwerty1234
+2026-11-05 14:55:30.015 INFO  [user-service,62ac72d2-ca85-41be-a39f-29daf3702e9b] c.k.user.config.RequestTraceFilter - POST /api/users/register -> 201 (911 ms)
+2026-11-05 14:55:35.456 INFO  [user-service,f7ef3e82-73c4-4007-a7ec-19e6e0d648c8] c.k.user.config.RequestTraceFilter - GET /api/users/me -> 200 (77 ms)
+2026-11-05 14:55:41.831 INFO  [user-service,3dfe5c36-1b77-4f91-b704-c7143d9ec652] c.kinopoisk.user.service.UserService - Îáíîâë¸í ïğîôèëü ïîëüçîâàòåëÿ id=18
+2026-11-05 14:55:41.869 INFO  [user-service,3dfe5c36-1b77-4f91-b704-c7143d9ec652] c.k.user.config.RequestTraceFilter - PUT /api/users/me -> 200 (72 ms)
+2026-11-05 14:55:41.925 INFO  [user-service,f870f4a6-a133-427c-b3c8-b6dc57c3a033] c.k.user.config.RequestTraceFilter - GET /api/users/me -> 200 (14 ms)
+2026-11-05 14:56:59.533 INFO  [user-service,e5defb98-3cb9-4bab-baf2-c85fe5fe6245] c.kinopoisk.user.service.UserService - Óñïåøíûé âõîä ïîëüçîâàòåëÿ id=1 username=admin
+2026-11-05 14:56:59.544 INFO  [user-service,e5defb98-3cb9-4bab-baf2-c85fe5fe6245] c.k.user.config.RequestTraceFilter - POST /api/users/login -> 200 (239 ms)
+2026-11-05 14:59:35.733 INFO  [user-service,aa1add56-aebc-4206-a7e4-f9dc4f23c15b] c.kinopoisk.user.service.UserService - Óñïåøíûé âõîä ïîëüçîâàòåëÿ id=18 username=qwerty1234
+2026-11-05 14:59:35.748 INFO  [user-service,aa1add56-aebc-4206-a7e4-f9dc4f23c15b] c.k.user.config.RequestTraceFilter - POST /api/users/login -> 200 (188 ms)
+2026-11-05 15:03:04.212 INFO  [user-service,aecb45fa-4530-4b6c-88bf-9119e4f0f076] c.kinopoisk.user.service.UserService - Óñïåøíûé âõîä ïîëüçîâàòåëÿ id=1 username=admin
+2026-11-05 15:03:04.220 INFO  [user-service,aecb45fa-4530-4b6c-88bf-9119e4f0f076] c.k.user.config.RequestTraceFilter - POST /api/users/login -> 200 (186 ms)
+2026-11-05 15:05:18.272 INFO  [user-service,83e207e1-4e7a-4e04-8500-9c960593f1e5] c.k.user.config.RequestTraceFilter - POST /api/users/register -> 409 (50 ms)
+2026-11-05 15:05:23.348 INFO  [user-service,97c8c0bb-66ec-4e8d-bb72-96c54f485fec] c.k.user.config.RequestTraceFilter - POST /api/users/register -> 400 (32 ms)
+2026-11-05 15:05:28.342 INFO  [user-service,d025b480-3be0-40a9-81e2-3b644ea51e9c] c.kinopoisk.user.service.UserService - Çàğåãèñòğèğîâàí íîâûé ïîëüçîâàòåëü id=19 username=ivanov123
+2026-11-05 15:05:28.351 INFO  [user-service,d025b480-3be0-40a9-81e2-3b644ea51e9c] c.k.user.config.RequestTraceFilter - POST /api/users/register -> 201 (191 ms)

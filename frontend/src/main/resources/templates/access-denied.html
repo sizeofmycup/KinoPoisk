@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Доступ запрещён', ~{::content})}">
+<body>
+<th:block th:fragment="content">
+
+    <div class="auth-wrapper" data-page="access-denied">
+        <div class="card">
+            <h1>Доступ запрещён</h1>
+            <p class="muted" th:text="${message}">Раздел доступен только администраторам.</p>
+            <a class="btn btn-block" th:href="@{/catalog}">Вернуться в каталог</a>
+        </div>
+    </div>
+
+</th:block>
+</body>
+</html>

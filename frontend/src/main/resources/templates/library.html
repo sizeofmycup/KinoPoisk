@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Мой дневник', ~{::content})}">
+<body>
+<th:block th:fragment="content">
+
+    <section class="section" data-page="library">
+        <h1 class="section-title">Мой дневник просмотра</h1>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="value" th:text="${stats.total}">0</div>
+                <div class="label">Всего</div>
+            </div>
+            <div class="stat">
+                <div class="value" th:text="${stats.watching}">0</div>
+                <div class="label">Смотрю</div>
+            </div>
+            <div class="stat">
+                <div class="value" th:text="${stats.completed}">0</div>
+                <div class="label">Завершил</div>
+            </div>
+            <div class="stat">
+                <div class="value" th:text="${stats.dropped}">0</div>
+                <div class="label">Бросил</div>
+            </div>
+            <div class="stat">
+                <div class="value" th:text="${stats.planned}">0</div>
+                <div class="label">В планах</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <form class="card" method="get" th:action="@{/library}">
+            <div class="filters">
+                <div class="field">
+                    <label for="status">Статус</label>
+                    <select id="status" name="status" onchange="this.form.submit()">
+                        <option value="">Все статусы</option>
+                        <option th:each="entry : ${statuses}"
+                                th:value="${entry.key}"
+                                th:text="${entry.value}"
+                                th:selected="${entry.key == statusFilter}">Статус</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <button type="submit" class="btn btn-block">Показать</button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <section class="section">
+        <div th:if="${entries.content.isEmpty()}" class="empty-state card">
+            Дневник пока пуст. <a th:href="@{/catalog}">Загляните в каталог</a>.
+        </div>
+
+        <div class="card" th:unless="${entries.content.isEmpty()}">
+            <div class="overflow-x:auto">
+                <table>
+                    <thead>
+                    <tr>
+                        <th></th>
+                        <th>Название</th>
+                        <th>Тип</th>
+                        <th>Статус</th>
+                        <th>Прогресс</th>
+                        <th>Обновлено</th>
+                        <th>Действия</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="entry : ${entries.content}">
+                        <td>
+                            <img class="poster poster-small" th:src="${entry.posterUrl}" th:alt="${entry.title}" loading="lazy">
+                        </td>
+                        <td>
+                            <a th:href="@{${entry.url}}" th:text="${entry.title}">Название</a>
+                            <div class="muted" th:if="${entry.note != null and !entry.note.isEmpty()}"
+                                 th:text="${entry.note}"></div>
+                        </td>
+                        <td th:text="${entry.typeLabel}">Сериал</td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${entry.status == 'WATCHING'} ? 'badge-watching'
+                                    : (${entry.status == 'COMPLETED'} ? 'badge-completed'
+                                    : (${entry.status == 'DROPPED'} ? 'badge-dropped' : 'badge-planned'))"
+                                  th:text="${entry.statusLabel}">Смотрю</span>
+                        </td>
+                        <td th:text="${entry.progressLabel}">S1 E1</td>
+                        <td class="muted" th:text="${entry.updatedLabel}"></td>
+                        <td>
+                            <details class="row-actions">
+                                <summary>Изменить</summary>
+                                <form method="post" th:action="@{'/library/' + ${entry.id} + '/progress'}"
+                                      class="diary-form diary-form-inline" data-progress-form
+                                      th:attr="data-max-season=${entry.content != null} ? ${entry.content.seasonsCount} : null,
+                                               data-max-episode=${entry.content != null} ? ${entry.content.episodesCount} : null">
+                                    <input type="hidden" name="returnTo" value="/library">
+                                    <div class="field">
+                                        <label for="st-${entry.id}">Статус</label>
+                                        <select id="st-${entry.id}" name="status" data-progress-status>
+                                            <option th:each="st : ${statuses}"
+                                                    th:value="${st.key}"
+                                                    th:text="${st.value}"
+                                                    th:selected="${st.key == entry.status}">Статус</option>
+                                        </select>
+                                    </div>
+                                    <div class="field" th:if="${!entry.isMovie()}">
+                                        <label for="sn-${entry.id}">Сезон</label>
+                                        <input type="number" id="sn-${entry.id}" name="season" min="0"
+                                               th:value="${entry.currentSeason != null} ? ${entry.currentSeason} : 0"
+                                               data-progress-season>
+                                    </div>
+                                    <div class="field" th:if="${!entry.isMovie()}">
+                                        <label for="ep-${entry.id}">Серия</label>
+                                        <input type="number" id="ep-${entry.id}" name="episode" min="0"
+                                               th:value="${entry.currentEpisode != null} ? ${entry.currentEpisode} : 0"
+                                               data-progress-episode>
+                                    </div>
+                                    <button type="submit" class="btn btn-sm">Сохранить</button>
+                                </form>
+                                <form method="post" th:action="@{'/library/' + ${entry.id} + '/delete'}"
+                                      style="margin-top:8px">
+                                    <input type="hidden" name="returnTo" value="/library">
+                                    <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+                                </form>
+                            </details>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="pagination" th:if="${entries.totalPages > 1}">
+            <a class="btn btn-secondary btn-sm"
+               th:classappend="${entries.first} ? 'disabled'"
+               th:href="@{/library}(status=${statusFilter},page=${entries.page - 1})">Назад</a>
+            <span class="page-info"
+                  th:text="${entries.page + 1} + ' / ' + ${entries.totalPages} + ' · всего ' + ${entries.totalElements}">1 / 1</span>
+            <a class="btn btn-secondary btn-sm"
+               th:classappend="${entries.last} ? 'disabled'"
+               th:href="@{/library}(status=${statusFilter},page=${entries.page + 1})">Вперёд</a>
+        </div>
+    </section>
+
+</th:block>
+</body>
+</html>

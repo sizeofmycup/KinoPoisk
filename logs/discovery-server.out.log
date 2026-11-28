@@ -1,0 +1,39 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-11-05 14:47:11.882 INFO  [discovery-server,] c.k.d.DiscoveryServerApplication - Starting DiscoveryServerApplication v1.0.0 using Java 24.0.2 with PID 5348 (C:\Users\krator\IdeaProjects\KinoPoisk\discovery-server\target\discovery-server-1.0.0.jar started by krator in C:\Users\krator\IdeaProjects\KinoPoisk)
+2026-11-05 14:47:11.895 INFO  [discovery-server,] c.k.d.DiscoveryServerApplication - No active profile set, falling back to 1 default profile: "default"
+2026-11-05 14:47:16.158 INFO  [discovery-server,] o.s.cloud.context.scope.GenericScope - BeanFactory id=31322ca6-08d0-3506-af5a-043b9302a165
+2026-11-05 14:47:17.397 INFO  [discovery-server,] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8761 (http)
+2026-11-05 14:47:17.450 INFO  [discovery-server,] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-11-05 14:47:17.451 INFO  [discovery-server,] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-11-05 14:47:17.545 INFO  [discovery-server,] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 5486 ms
+2026-11-05 14:47:22.524 INFO  [discovery-server,] o.s.cloud.commons.util.InetUtils - Cannot determine local hostname
+2026-11-05 14:47:22.608 INFO  [discovery-server,] o.s.c.n.eureka.InstanceInfoFactory - Setting initial instance status as: STARTING
+2026-11-05 14:47:26.717 INFO  [discovery-server,] o.s.cloud.commons.util.InetUtils - Cannot determine local hostname
+2026-11-05 14:47:26.866 WARN  [discovery-server,] o.s.c.l.c.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-11-05 14:47:26.898 WARN  [discovery-server,] c.n.eureka.cluster.PeerEurekaNodes - The replica size seems to be empty. Check the route 53 DNS Registry
+2026-11-05 14:47:26.940 INFO  [discovery-server,] o.s.b.a.e.web.EndpointLinksResolver - Exposing 5 endpoints beneath base path '/actuator'
+2026-11-05 14:47:27.142 INFO  [discovery-server,] o.s.c.n.e.s.EurekaServiceRegistry - Registering application DISCOVERY-SERVER with eureka with status UP
+2026-11-05 14:47:27.172 INFO  [discovery-server,] o.s.c.n.e.s.EurekaServerBootstrap - isAws returned false
+2026-11-05 14:47:27.174 INFO  [discovery-server,] o.s.c.n.e.s.EurekaServerBootstrap - Initialized server context
+2026-11-05 14:47:27.180 INFO  [discovery-server,] o.s.c.n.e.s.EurekaServerInitializerConfiguration - Started Eureka Server
+2026-11-05 14:47:27.218 INFO  [discovery-server,] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8761 (http) with context path '/'
+2026-11-05 14:47:27.221 INFO  [discovery-server,] o.s.c.n.e.s.EurekaAutoServiceRegistration - Updating port to 8761
+2026-11-05 14:47:27.366 INFO  [discovery-server,] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-05 14:47:27.368 INFO  [discovery-server,] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-11-05 14:47:27.374 INFO  [discovery-server,] o.s.web.servlet.DispatcherServlet - Completed initialization in 5 ms
+2026-11-05 14:47:28.234 INFO  [discovery-server,] o.s.cloud.commons.util.InetUtils - Cannot determine local hostname
+2026-11-05 14:47:28.269 INFO  [discovery-server,] c.k.d.DiscoveryServerApplication - Started DiscoveryServerApplication in 19.579 seconds (process running for 21.753)
+2026-11-05 14:47:28.499 WARN  [discovery-server,] o.s.c.events.SpringDocAppInitializer - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-05 14:47:28.500 WARN  [discovery-server,] o.s.c.events.SpringDocAppInitializer - SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-11-05 14:57:26.901 WARN  [discovery-server,] c.n.eureka.cluster.PeerEurekaNodes - The replica size seems to be empty. Check the route 53 DNS Registry
+2026-11-05 14:58:30.144 INFO  [discovery-server,] o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 473 ms
+2026-11-05 15:07:26.911 WARN  [discovery-server,] c.n.eureka.cluster.PeerEurekaNodes - The replica size seems to be empty. Check the route 53 DNS Registry

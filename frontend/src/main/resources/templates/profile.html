@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Профиль', ~{::content})}">
+<body>
+<th:block th:fragment="content">
+
+    <div class="auth-wrapper" style="max-width:560px">
+        <div class="card">
+            <h1 style="margin-top:0">Профиль</h1>
+
+            <div th:if="${profile != null}">
+                <table style="margin-bottom:18px">
+                    <tbody>
+                    <tr>
+                        <th style="width:170px">Логин</th>
+                        <td th:text="${profile.username}">user</td>
+                    </tr>
+                    <tr>
+                        <th>Роль</th>
+                        <td th:text="${profile.role}">USER</td>
+                    </tr>
+                    <tr>
+                        <th>Пользователь с</th>
+                        <td th:text="${profile.createdAt != null ? #temporals.format(profile.createdAt, 'dd.MM.yyyy') : '—'}">
+                            01.01.2026
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <form th:action="@{/profile}" method="post">
+                <div class="field">
+                    <label for="displayName">Отображаемое имя</label>
+                    <input type="text" id="displayName" name="displayName" maxlength="100"
+                           th:value="${profile != null ? profile.displayName : (user != null ? user.displayName : '')}">
+                </div>
+
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" maxlength="120"
+                           th:value="${profile != null ? profile.email : (user != null ? user.email : '')}">
+                </div>
+
+                <div class="field">
+                    <label for="bio">О себе</label>
+                    <textarea id="bio" name="bio" maxlength="500"
+                              th:text="${profile != null ? profile.bio : (user != null ? user.bio : '')}"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-block">Сохранить профиль</button>
+            </form>
+
+            <div class="auth-switch">
+                <a th:href="@{/library}">Перейти в мой дневник</a>
+            </div>
+        </div>
+    </div>
+
+</th:block>
+</body>
+</html>

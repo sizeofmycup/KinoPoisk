@@ -1,0 +1,7 @@
+spring:
+  thymeleaf:
+    cache: false
+
+app:
+  gateway:
+    base-url: http://localhost:9999

@@ -1,0 +1,299 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-11-05 14:48:01.095 INFO  [catalog-service,] c.k.c.CatalogServiceApplication - Starting CatalogServiceApplication v1.0.0 using Java 24.0.2 with PID 17524 (C:\Users\krator\IdeaProjects\KinoPoisk\catalog-service\target\catalog-service-1.0.0.jar started by krator in C:\Users\krator\IdeaProjects\KinoPoisk)
+2026-11-05 14:48:01.117 INFO  [catalog-service,] c.k.c.CatalogServiceApplication - No active profile set, falling back to 1 default profile: "default"
+2026-11-05 14:48:01.383 INFO  [catalog-service,] o.s.c.c.c.ConfigServerConfigDataLoader - Fetching config from server at : http://localhost:8888
+2026-11-05 14:48:01.385 INFO  [catalog-service,] o.s.c.c.c.ConfigServerConfigDataLoader - Located environment: name=catalog-service, profiles=[default], label=null, version=null, state=null
+2026-11-05 14:48:05.987 INFO  [catalog-service,] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-05 14:48:06.903 INFO  [catalog-service,] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 870 ms. Found 2 JPA repository interfaces.
+2026-11-05 14:48:08.642 INFO  [catalog-service,] o.s.cloud.context.scope.GenericScope - BeanFactory id=b5d7e40e-cd87-3168-b2e4-adb591eaa699
+2026-11-05 14:48:11.013 INFO  [catalog-service,] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8083 (http)
+2026-11-05 14:48:11.089 INFO  [catalog-service,] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-11-05 14:48:11.092 INFO  [catalog-service,] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-11-05 14:48:11.248 INFO  [catalog-service,] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 9851 ms
+2026-11-05 14:48:13.762 INFO  [catalog-service,] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-11-05 14:48:14.416 INFO  [catalog-service,] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@b548f51
+2026-11-05 14:48:14.424 INFO  [catalog-service,] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-11-05 14:48:14.483 INFO  [catalog-service,] org.flywaydb.core.FlywayExecutor - Environment: default
+2026-11-05 14:48:14.486 INFO  [catalog-service,] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql:******** (PostgreSQL 18.3)
+2026-11-05 14:48:14.833 INFO  [catalog-service,] o.f.core.internal.command.DbValidate - Successfully validated 4 migrations (execution time 00:00.177s)
+2026-11-05 14:48:14.903 INFO  [catalog-service,] o.f.core.internal.command.DbMigrate - Current version of schema "public": 4
+2026-11-05 14:48:14.932 INFO  [catalog-service,] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+2026-11-05 14:48:15.421 INFO  [catalog-service,] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-05 14:48:15.756 INFO  [catalog-service,] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.2.12.Final
+2026-11-05 14:48:17.527 INFO  [catalog-service,] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-05 14:48:17.815 INFO  [catalog-service,] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/kinopoisk_catalog]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.3
+	Default catalog/schema: kinopoisk_catalog/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-05 14:48:20.843 INFO  [catalog-service,] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-05 14:48:20.973 INFO  [catalog-service,] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-05 14:48:21.410 INFO  [catalog-service,] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-05 14:48:29.183 INFO  [catalog-service,] o.s.cloud.commons.util.InetUtils - Cannot determine local hostname
+2026-11-05 14:48:30.826 INFO  [catalog-service,] o.s.cloud.commons.util.InetUtils - Cannot determine local hostname
+2026-11-05 14:48:30.873 INFO  [catalog-service,] o.s.c.n.e.c.DiscoveryClientOptionalArgsConfiguration - Eureka HTTP Client uses RestClient.
+2026-11-05 14:48:31.020 WARN  [catalog-service,] o.s.c.l.c.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-11-05 14:48:31.042 INFO  [catalog-service,] o.s.b.a.e.web.EndpointLinksResolver - Exposing 6 endpoints beneath base path '/actuator'
+2026-11-05 14:48:31.239 INFO  [catalog-service,] o.s.c.n.eureka.InstanceInfoFactory - Setting initial instance status as: STARTING
+2026-11-05 14:48:32.037 INFO  [catalog-service,] o.s.c.n.e.s.EurekaServiceRegistry - Registering application CATALOG-SERVICE with eureka with status UP
+2026-11-05 14:48:32.072 INFO  [catalog-service,] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8083 (http) with context path '/'
+2026-11-05 14:48:32.076 INFO  [catalog-service,] o.s.c.n.e.s.EurekaAutoServiceRegistration - Updating port to 8083
+2026-11-05 14:48:32.934 INFO  [catalog-service,] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-05 14:48:32.939 INFO  [catalog-service,] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-11-05 14:48:32.946 INFO  [catalog-service,] o.s.web.servlet.DispatcherServlet - Completed initialization in 6 ms
+2026-11-05 14:48:33.086 INFO  [catalog-service,] o.s.cloud.commons.util.InetUtils - Cannot determine local hostname
+2026-11-05 14:48:33.116 INFO  [catalog-service,] c.k.c.CatalogServiceApplication - Started CatalogServiceApplication in 37.752 seconds (process running for 40.492)
+2026-11-05 14:48:33.588 INFO  [catalog-service,] c.k.catalog.config.CatalogSeeder - Ñåğèàëû óæå åñòü â êàòàëîãå (59 øò.), ñèäèíã ïğîïóùåí
+2026-11-05 14:48:33.601 INFO  [catalog-service,] c.k.catalog.config.CatalogSeeder - Ôèëüìû óæå åñòü â êàòàëîãå (36 øò.), ñèäèíã ïğîïóùåí
+2026-11-05 14:48:33.604 WARN  [catalog-service,] o.s.c.events.SpringDocAppInitializer - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-05 14:48:33.605 WARN  [catalog-service,] o.s.c.events.SpringDocAppInitializer - SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-11-05 14:50:16.628 INFO  [catalog-service,47fc60df-c1d0-4821-bf63-dd77f4d3fecf] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (119 ms)
+2026-11-05 14:50:16.629 INFO  [catalog-service,2c1c0849-e558-4b86-adea-848aff934ad1] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (119 ms)
+2026-11-05 14:50:17.431 INFO  [catalog-service,0cfc729c-5576-455b-ad87-f92f50960cbe] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (22 ms)
+2026-11-05 14:50:17.431 INFO  [catalog-service,dce5ad78-5030-4a03-8afa-f6a121d69258] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (22 ms)
+2026-11-05 14:50:18.992 INFO  [catalog-service,77a3d95f-bb47-4db5-9d49-654dd7fd9916] c.k.c.config.RequestTraceFilter - GET /api/posters/movie/26 -> 200 (124 ms)
+2026-11-05 14:50:18.993 INFO  [catalog-service,621531e2-2276-4791-9c9b-630629526b54] c.k.c.config.RequestTraceFilter - GET /api/posters/series/63 -> 200 (108 ms)
+2026-11-05 14:50:18.993 INFO  [catalog-service,65f8a8ad-cc79-4e35-b776-6ef74b4579f6] c.k.c.config.RequestTraceFilter - GET /api/posters/series/54 -> 200 (106 ms)
+2026-11-05 14:50:18.995 INFO  [catalog-service,ba502d21-8e7e-4774-9ec0-5baa36e5ff97] c.k.c.config.RequestTraceFilter - GET /api/posters/movie/40 -> 200 (119 ms)
+2026-11-05 14:50:18.996 INFO  [catalog-service,40c84f8c-f788-4266-b67c-a459dc02b9c2] c.k.c.config.RequestTraceFilter - GET /api/posters/movie/28 -> 200 (117 ms)
+2026-11-05 14:50:18.996 INFO  [catalog-service,2285677b-b175-4105-a431-0b4e3e0875de] c.k.c.config.RequestTraceFilter - GET /api/posters/series/44 -> 200 (128 ms)
+2026-11-05 14:50:19.079 INFO  [catalog-service,9010f148-fbf2-4bce-b43e-d936f48d20a8] c.k.c.config.RequestTraceFilter - GET /api/posters/series/51 -> 200 (26 ms)
+2026-11-05 14:50:19.083 INFO  [catalog-service,97b0f637-5e2a-4847-8de5-d26fbcf6a13a] c.k.c.config.RequestTraceFilter - GET /api/posters/series/52 -> 200 (29 ms)
+2026-11-05 14:50:19.093 INFO  [catalog-service,170de448-cea3-4e41-962e-7a78e59545d7] c.k.c.config.RequestTraceFilter - GET /api/posters/series/50 -> 200 (12 ms)
+2026-11-05 14:50:19.098 INFO  [catalog-service,9257e37e-718a-44d8-84d2-447e1eb0a67c] c.k.c.config.RequestTraceFilter - GET /api/posters/series/55 -> 200 (17 ms)
+2026-11-05 14:50:19.109 INFO  [catalog-service,12ddd2ed-294a-4d97-9c67-2d053d666765] c.k.c.config.RequestTraceFilter - GET /api/posters/movie/25 -> 200 (15 ms)
+2026-11-05 14:50:19.131 INFO  [catalog-service,f1f3475c-d694-4f9f-9931-b46758e608e0] c.k.c.config.RequestTraceFilter - GET /api/posters/movie/27 -> 200 (15 ms)
+2026-11-05 14:53:50.861 INFO  [catalog-service,98663a2a-8e34-4aba-abd9-432f301fd657] c.k.c.config.RequestTraceFilter - GET /api/series/54 -> 200 (27 ms)
+2026-11-05 14:53:56.439 INFO  [catalog-service,34d83ff2-3fac-44a1-ae81-ad6ae32c9fec] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (19 ms)
+2026-11-05 14:53:56.554 INFO  [catalog-service,417f1908-5fc5-4c2f-9b06-2ee3b8a65400] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (14 ms)
+2026-11-05 14:54:03.422 INFO  [catalog-service,2e790218-4265-49f6-b350-3476ddc5790c] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (44 ms)
+2026-11-05 14:54:03.527 INFO  [catalog-service,4d65a77b-b4a8-4876-9958-9877f4116e08] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (12 ms)
+2026-11-05 14:54:06.593 INFO  [catalog-service,52681e46-336c-49b3-9d2f-a1f51d878001] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (24 ms)
+2026-11-05 14:54:06.703 INFO  [catalog-service,19685ca3-402e-4b87-b166-1c722ca7804a] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (12 ms)
+2026-11-05 14:54:09.486 INFO  [catalog-service,51185320-033e-459b-8124-76e9d519ba9e] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (22 ms)
+2026-11-05 14:54:09.558 INFO  [catalog-service,f337aff5-5c3a-481f-a824-3e3a3cb818af] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (17 ms)
+2026-11-05 14:54:12.965 INFO  [catalog-service,ba4d8719-82ab-488e-98c0-d4b77bb05872] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (23 ms)
+2026-11-05 14:54:13.073 INFO  [catalog-service,1ea8207f-cf70-4ec7-82e1-f663afb6f82d] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (12 ms)
+2026-11-05 14:54:17.564 INFO  [catalog-service,2aefa40c-7394-43c0-86fc-b8eaed9742ee] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (13 ms)
+2026-11-05 14:54:17.598 INFO  [catalog-service,af94abb5-54dd-4976-9f87-e8ed6b6ab3df] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (12 ms)
+2026-11-05 14:54:23.321 INFO  [catalog-service,0b7c2810-82dd-42bb-8bd4-0a9e4ef50813] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (14 ms)
+2026-11-05 14:54:23.353 INFO  [catalog-service,5b1301bf-b5fc-48bd-a92a-8a1ee1051962] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (12 ms)
+2026-11-05 14:54:25.688 INFO  [catalog-service,a0df378d-21aa-470c-a24e-bf036abd6862] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (18 ms)
+2026-11-05 14:54:25.757 INFO  [catalog-service,adc55e21-594d-4d44-b248-31b5244b8561] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (13 ms)
+2026-11-05 14:54:26.002 INFO  [catalog-service,bf489133-d68a-491b-8bf9-9660a274057d] c.k.c.config.RequestTraceFilter - GET /api/posters/series/35 -> 200 (7 ms)
+2026-11-05 14:54:26.002 INFO  [catalog-service,9ded9ffd-f51e-4c3e-b515-fc858ac74419] c.k.c.config.RequestTraceFilter - GET /api/posters/series/30 -> 200 (7 ms)
+2026-11-05 14:54:26.002 INFO  [catalog-service,de9a3c8a-5162-4562-a7c7-c5be468d5b6a] c.k.c.config.RequestTraceFilter - GET /api/posters/series/36 -> 200 (7 ms)
+2026-11-05 14:54:26.002 INFO  [catalog-service,a09ea968-6f6b-4b10-9c15-c485bda71ddf] c.k.c.config.RequestTraceFilter - GET /api/posters/series/31 -> 200 (10 ms)
+2026-11-05 14:54:26.003 INFO  [catalog-service,44698988-1da2-4e9e-b4a4-5610d0d9ff82] c.k.c.config.RequestTraceFilter - GET /api/posters/series/32 -> 200 (8 ms)
+2026-11-05 14:54:26.018 INFO  [catalog-service,b9df4308-8244-42e7-add3-21f955397c16] c.k.c.config.RequestTraceFilter - GET /api/posters/series/29 -> 200 (10 ms)
+2026-11-05 14:54:26.044 INFO  [catalog-service,1dacdd04-60f3-44e0-84a3-86d932deb819] c.k.c.config.RequestTraceFilter - GET /api/posters/series/3 -> 200 (10 ms)
+2026-11-05 14:54:26.046 INFO  [catalog-service,6c741710-8534-46e7-877e-c1001db66094] c.k.c.config.RequestTraceFilter - GET /api/posters/series/34 -> 200 (12 ms)
+2026-11-05 14:54:38.582 INFO  [catalog-service,c69706a4-195a-4327-b3e2-6877d0de2cf8] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (24 ms)
+2026-11-05 14:54:38.690 INFO  [catalog-service,aa05f967-f42e-4b8b-933d-651c00019a3d] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (13 ms)
+2026-11-05 14:54:38.886 INFO  [catalog-service,6822b3d4-8b4c-4628-9624-c7cbdb0b5468] c.k.c.config.RequestTraceFilter - GET /api/posters/series/42 -> 200 (13 ms)
+2026-11-05 14:54:47.525 INFO  [catalog-service,8449ce09-fd9f-4946-8be6-aa2a0e312ddc] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (14 ms)
+2026-11-05 14:54:47.595 INFO  [catalog-service,dca08df7-b7a5-49aa-a8fd-ef588045cddc] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (13 ms)
+2026-11-05 14:54:47.828 INFO  [catalog-service,aa301165-4496-4dc9-bda6-acb410387b7c] c.k.c.config.RequestTraceFilter - GET /api/posters/series/40 -> 200 (11 ms)
+2026-11-05 14:54:57.653 INFO  [catalog-service,fac93c53-db7e-4f1a-ab79-1e85ad4d9b2a] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (18 ms)
+2026-11-05 14:54:57.753 INFO  [catalog-service,52a0a8f7-08c9-43a0-af21-c5c1d40dadb5] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (12 ms)
+2026-11-05 14:55:02.276 INFO  [catalog-service,e9121a16-011f-4bb7-914c-505db7991dc5] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (16 ms)
+2026-11-05 14:55:02.339 INFO  [catalog-service,070ea0f6-5c9c-48cd-8847-cb10d584bd8c] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (10 ms)
+2026-11-05 14:55:46.257 INFO  [catalog-service,6418c98a-a64d-487c-ab78-ae861a0ecf75] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (16 ms)
+2026-11-05 14:55:46.362 INFO  [catalog-service,8fb04dfa-1e09-49f1-8c21-018edaf6bb44] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (13 ms)
+2026-11-05 14:55:48.043 INFO  [catalog-service,6000db77-b309-4a54-be24-0b382f05e36f] c.k.c.config.RequestTraceFilter - GET /api/movies/26 -> 200 (22 ms)
+2026-11-05 14:55:56.519 INFO  [catalog-service,7949e2f7-674d-4c4f-a57d-72f6cde1b504] c.k.c.config.RequestTraceFilter - GET /api/movies/26 -> 200 (13 ms)
+2026-11-05 14:55:56.717 INFO  [catalog-service,4b1185ee-c55a-4ede-bd41-ba2ec6a1c0b4] c.k.c.config.RequestTraceFilter - GET /api/movies/26 -> 200 (11 ms)
+2026-11-05 14:55:56.810 INFO  [catalog-service,5642a09f-917b-4af2-80fe-086a05dc437d] c.k.c.config.RequestTraceFilter - GET /api/movies/26 -> 200 (11 ms)
+2026-11-05 14:55:56.928 INFO  [catalog-service,382ccc45-83bb-440f-afc8-01985c9a9489] c.k.c.config.RequestTraceFilter - GET /api/movies/26 -> 200 (11 ms)
+2026-11-05 14:56:04.319 INFO  [catalog-service,661c5f9e-1632-44c4-ab59-40a5bc19faa4] c.k.c.config.RequestTraceFilter - GET /api/movies/26 -> 200 (12 ms)
+2026-11-05 14:56:04.427 INFO  [catalog-service,dba14ee7-9425-4858-9327-ba741e1662c6] c.k.c.config.RequestTraceFilter - GET /api/movies/26 -> 200 (11 ms)
+2026-11-05 14:56:08.387 INFO  [catalog-service,23b7fe81-b0c8-42d8-a8ee-8e2051ec766d] c.k.c.config.RequestTraceFilter - GET /api/movies/26 -> 200 (7 ms)
+2026-11-05 14:56:08.455 INFO  [catalog-service,34d9ca43-48c1-4e47-a8de-07ecbc416e39] c.k.c.config.RequestTraceFilter - GET /api/movies/26 -> 200 (6 ms)
+2026-11-05 14:56:10.042 INFO  [catalog-service,93fc3403-34d6-4b8c-adc9-3fd4397e3930] c.k.c.config.RequestTraceFilter - GET /api/movies/batch -> 200 (76 ms)
+2026-11-05 14:56:15.281 INFO  [catalog-service,fd5e1268-191a-44a4-93f1-a2cc7e9eef92] c.k.c.config.RequestTraceFilter - GET /api/movies/batch -> 200 (10 ms)
+2026-11-05 14:56:18.978 INFO  [catalog-service,b7de363e-99c9-4fbf-8f85-511bbcf3d384] c.k.c.config.RequestTraceFilter - GET /api/movies/26 -> 200 (11 ms)
+2026-11-05 14:56:19.004 INFO  [catalog-service,dd298597-ef72-4ee2-bc86-ff51fee84ad4] c.k.c.config.RequestTraceFilter - GET /api/movies/26 -> 200 (10 ms)
+2026-11-05 14:56:19.105 INFO  [catalog-service,c586af0a-0480-473f-98f9-9dff55116123] c.k.c.config.RequestTraceFilter - GET /api/movies/batch -> 200 (16 ms)
+2026-11-05 14:56:23.141 INFO  [catalog-service,f8ab0a58-ae9e-4a20-aab5-44354dcdcec6] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (15 ms)
+2026-11-05 14:56:23.241 INFO  [catalog-service,a7f8b55c-2ba5-4dae-b333-237e5e04bec7] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (11 ms)
+2026-11-05 14:56:33.299 INFO  [catalog-service,8684d0c4-433f-4d12-b1a5-7f70574ed073] c.k.c.config.RequestTraceFilter - GET /api/series/54 -> 200 (10 ms)
+2026-11-05 14:56:46.673 INFO  [catalog-service,140c9a0e-8eda-4e48-b51b-b7027bb9010b] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (19 ms)
+2026-11-05 14:56:46.765 INFO  [catalog-service,592d56d7-6d4d-4cc0-a02b-6361705aab7d] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (13 ms)
+2026-11-05 14:56:59.624 INFO  [catalog-service,bcc2bccf-d3bd-406c-9290-9665b16b7eba] c.k.c.config.RequestTraceFilter - GET /api/series/batch -> 200 (20 ms)
+2026-11-05 14:56:59.647 INFO  [catalog-service,891c267c-0edd-484f-9b91-6e2c1ff4a8c1] c.k.c.config.RequestTraceFilter - GET /api/movies/batch -> 200 (16 ms)
+2026-11-05 14:57:02.669 INFO  [catalog-service,88e79143-af64-4664-9e71-f946418ccf53] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (16 ms)
+2026-11-05 14:57:02.755 INFO  [catalog-service,763d056d-3137-4b42-bcaf-5fd77e6221d4] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (13 ms)
+2026-11-05 14:57:02.803 INFO  [catalog-service,bf27b394-5f3f-4d73-a73c-adce8cdc8a25] c.k.c.config.RequestTraceFilter - GET /api/series/batch -> 200 (16 ms)
+2026-11-05 14:57:02.826 INFO  [catalog-service,4f376ff1-2d95-47df-b529-afecd404ec03] c.k.c.config.RequestTraceFilter - GET /api/movies/batch -> 200 (15 ms)
+2026-11-05 14:57:05.843 INFO  [catalog-service,221948aa-2831-4681-89e1-f3f41a38d774] c.k.c.config.RequestTraceFilter - GET /api/series/63 -> 200 (10 ms)
+2026-11-05 14:57:18.005 INFO  [catalog-service,d9feaa19-773c-4bb8-99e0-50b144f62623] c.k.c.config.RequestTraceFilter - GET /api/series/63 -> 200 (10 ms)
+2026-11-05 14:57:18.264 INFO  [catalog-service,60dfab4e-03f8-4955-9cc6-9ba2ec89887c] c.k.catalog.service.SeriesService - Îáíîâë¸í ñåğèàë id=63 title='Test2'
+2026-11-05 14:57:18.386 INFO  [catalog-service,60dfab4e-03f8-4955-9cc6-9ba2ec89887c] c.k.c.config.RequestTraceFilter - PUT /api/series/63 -> 200 (359 ms)
+2026-11-05 14:57:18.429 INFO  [catalog-service,898d362c-150e-4c77-8188-81ecd8394b80] c.k.c.config.RequestTraceFilter - DELETE /api/posters/series/63 -> 204 (26 ms)
+2026-11-05 14:57:18.482 INFO  [catalog-service,a2ea9971-1463-4181-a138-403ec570a8e5] c.k.c.config.RequestTraceFilter - GET /api/series/63 -> 200 (10 ms)
+2026-11-05 14:57:18.729 INFO  [catalog-service,9bdc6108-67da-43df-850d-af8e6d123c26] c.k.c.config.RequestTraceFilter - GET /api/posters/series/63 -> 200 (9 ms)
+2026-11-05 14:57:20.525 INFO  [catalog-service,7e4f2c0e-673b-4416-b700-a7608aaac7b5] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (16 ms)
+2026-11-05 14:57:20.618 INFO  [catalog-service,0e7ca513-55af-47ae-9cf4-ca1d77e38cf9] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (13 ms)
+2026-11-05 14:57:20.665 INFO  [catalog-service,de7bc305-cf42-4cdd-bea8-612046ece542] c.k.c.config.RequestTraceFilter - GET /api/series/batch -> 200 (16 ms)
+2026-11-05 14:57:20.689 INFO  [catalog-service,ad012a39-d531-4a0e-82a0-8f564ef1e0a6] c.k.c.config.RequestTraceFilter - GET /api/movies/batch -> 200 (17 ms)
+2026-11-05 14:57:25.748 INFO  [catalog-service,30c70021-a55f-42b0-941e-8c763c837f0d] c.k.catalog.service.SeriesService - Óäàë¸í ñåğèàë id=63
+2026-11-05 14:57:25.769 INFO  [catalog-service,30c70021-a55f-42b0-941e-8c763c837f0d] c.k.c.config.RequestTraceFilter - DELETE /api/series/63 -> 204 (42 ms)
+2026-11-05 14:57:25.819 INFO  [catalog-service,fecdd1f1-8a5c-440c-8ab8-306acf2e1599] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (14 ms)
+2026-11-05 14:57:25.904 INFO  [catalog-service,31f4a2c6-eb16-45de-9267-09a7e5f64791] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (11 ms)
+2026-11-05 14:57:25.947 INFO  [catalog-service,8dd5bc00-79d9-4fa6-b554-1f289d671d4d] c.k.c.config.RequestTraceFilter - GET /api/series/batch -> 200 (16 ms)
+2026-11-05 14:57:25.969 INFO  [catalog-service,6027f50d-dda5-4954-8dce-fae78546e2b7] c.k.c.config.RequestTraceFilter - GET /api/movies/batch -> 200 (14 ms)
+2026-11-05 14:58:03.198 INFO  [catalog-service,77112f72-d717-4b5f-becb-728ce9e1adcd] c.k.catalog.service.SeriesService - Ñîçäàí ñåğèàë id=64 title='q'
+2026-11-05 14:58:03.210 INFO  [catalog-service,77112f72-d717-4b5f-becb-728ce9e1adcd] c.k.c.config.RequestTraceFilter - POST /api/series -> 201 (142 ms)
+2026-11-05 14:58:03.361 INFO  [catalog-service,ec88ad29-e791-41bb-a3a2-32897ef8fdfe] c.k.catalog.service.PosterStorage - Ñîõğàíåíà îáëîæêà add9eba2-b79b-4796-84ee-abdad6f0c178.jpg (125816 áàéò, image/jpeg)
+2026-11-05 14:58:03.377 INFO  [catalog-service,ec88ad29-e791-41bb-a3a2-32897ef8fdfe] c.k.c.config.RequestTraceFilter - POST /api/posters/series/64 -> 204 (94 ms)
+2026-11-05 14:58:03.433 INFO  [catalog-service,3e52c24a-429f-4300-8e51-08bae0f96893] c.k.c.config.RequestTraceFilter - GET /api/series/64 -> 200 (11 ms)
+2026-11-05 14:58:03.691 INFO  [catalog-service,87301d95-1548-4e69-a428-89321b98c8d3] c.k.c.config.RequestTraceFilter - GET /api/posters/series/64 -> 200 (13 ms)
+2026-11-05 14:58:05.628 INFO  [catalog-service,68f648f8-1b05-410f-a184-fad749587c3e] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (15 ms)
+2026-11-05 14:58:05.709 INFO  [catalog-service,126c9404-9afb-473a-82c1-edf344359531] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (11 ms)
+2026-11-05 14:58:05.754 INFO  [catalog-service,8cf29aa2-43a5-44dd-98d2-e2c628ec3fd0] c.k.c.config.RequestTraceFilter - GET /api/series/batch -> 200 (16 ms)
+2026-11-05 14:58:05.776 INFO  [catalog-service,615b476d-9a9e-4636-a1fb-ed87ad59a4b3] c.k.c.config.RequestTraceFilter - GET /api/movies/batch -> 200 (14 ms)
+2026-11-05 14:59:11.597 INFO  [catalog-service,c6bf6dbb-5979-4494-9e06-ecbd9ff405dd] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (14 ms)
+2026-11-05 14:59:11.677 INFO  [catalog-service,0bb825db-94d8-42a6-9afc-16430018246d] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (10 ms)
+2026-11-05 14:59:11.720 INFO  [catalog-service,65dadedc-9665-432d-bc96-73cd4dfa172b] c.k.c.config.RequestTraceFilter - GET /api/series/batch -> 200 (14 ms)
+2026-11-05 14:59:11.741 INFO  [catalog-service,a87ac50e-6b7b-4df5-acce-2a4e1e69980a] c.k.c.config.RequestTraceFilter - GET /api/movies/batch -> 200 (14 ms)
+2026-11-05 14:59:13.241 INFO  [catalog-service,360a0bdd-45c5-423c-b842-f1024c7971b2] c.k.c.config.RequestTraceFilter - GET /api/series/64 -> 200 (9 ms)
+2026-11-05 14:59:19.717 INFO  [catalog-service,43c72e29-4c05-49b1-a0fd-21b20ff37af2] c.k.c.config.RequestTraceFilter - GET /api/series/64 -> 200 (10 ms)
+2026-11-05 14:59:23.677 INFO  [catalog-service,90fe4a3a-9bee-49e4-8923-99edb266e00c] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (12 ms)
+2026-11-05 14:59:23.757 INFO  [catalog-service,5304aa1a-3d4f-4a30-b135-b8f3a1916665] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (11 ms)
+2026-11-05 14:59:42.931 INFO  [catalog-service,e5fed23f-7234-4c79-bf66-e4f10eb9bed3] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (14 ms)
+2026-11-05 14:59:43.020 INFO  [catalog-service,aa41054c-b3c0-4c2b-b227-a585f1ee86f4] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (11 ms)
+2026-11-05 15:00:48.735 INFO  [catalog-service,fe356d0d-5354-4196-ba50-0e290fcf1af7] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (20 ms)
+2026-11-05 15:00:48.825 INFO  [catalog-service,fde586c9-fc36-4363-8c62-8e332608ed49] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (11 ms)
+2026-11-05 15:00:49.089 INFO  [catalog-service,b44d2c39-2927-442e-99f0-087ed808a61c] c.k.c.config.RequestTraceFilter - GET /api/posters/series/48 -> 200 (8 ms)
+2026-11-05 15:00:49.091 INFO  [catalog-service,72f2c056-2c90-4596-aa0f-551f1c13743b] c.k.c.config.RequestTraceFilter - GET /api/posters/series/9 -> 200 (7 ms)
+2026-11-05 15:00:49.099 INFO  [catalog-service,97dd5588-21c6-45fe-b128-01d23ecdf26f] c.k.c.config.RequestTraceFilter - GET /api/posters/series/8 -> 200 (10 ms)
+2026-11-05 15:00:49.124 INFO  [catalog-service,3eb7c508-97f7-40cd-ad14-3876cc7c35b8] c.k.c.config.RequestTraceFilter - GET /api/posters/movie/8 -> 200 (10 ms)
+2026-11-05 15:00:49.127 INFO  [catalog-service,17390c98-49fd-4221-9761-b452affbb0eb] c.k.c.config.RequestTraceFilter - GET /api/posters/series/10 -> 200 (10 ms)
+2026-11-05 15:00:49.140 INFO  [catalog-service,634084cb-729e-4502-aff4-f944437c2073] c.k.c.config.RequestTraceFilter - GET /api/posters/movie/34 -> 200 (9 ms)
+2026-11-05 15:00:49.142 INFO  [catalog-service,42f02e09-df2a-4f5d-bd4f-c95453bb0dbb] c.k.c.config.RequestTraceFilter - GET /api/posters/series/7 -> 200 (16 ms)
+2026-11-05 15:00:49.149 INFO  [catalog-service,50d1f7b7-94d9-4cc9-8817-b06096c02819] c.k.c.config.RequestTraceFilter - GET /api/posters/series/43 -> 200 (10 ms)
+2026-11-05 15:00:49.159 INFO  [catalog-service,36955c4a-3662-4561-8c51-6b181b678f1d] c.k.c.config.RequestTraceFilter - GET /api/posters/series/12 -> 200 (9 ms)
+2026-11-05 15:00:52.120 INFO  [catalog-service,f0f5bce6-36ff-4297-8022-6cfd11d14421] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (16 ms)
+2026-11-05 15:00:52.174 INFO  [catalog-service,632738d9-40c2-478c-9921-38b9ae603b5d] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (12 ms)
+2026-11-05 15:00:56.683 INFO  [catalog-service,a5ea17ea-2a71-4017-a2a7-773bdef298bc] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (16 ms)
+2026-11-05 15:00:56.736 INFO  [catalog-service,37fdab95-9298-4bc4-b8ed-584c3af6d533] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (12 ms)
+2026-11-05 15:00:58.990 INFO  [catalog-service,03a024e0-a68a-44f1-a7b9-50700e865d26] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (19 ms)
+2026-11-05 15:00:59.069 INFO  [catalog-service,2e8a0702-7d45-4438-8b3c-ad4c8c1a851f] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (11 ms)
+2026-11-05 15:00:59.311 INFO  [catalog-service,566b5e07-4b53-467f-8c4f-0aed2772504c] c.k.c.config.RequestTraceFilter - GET /api/posters/series/21 -> 200 (8 ms)
+2026-11-05 15:00:59.311 INFO  [catalog-service,b7fdcb41-75ee-4960-bea4-417efd01eb3a] c.k.c.config.RequestTraceFilter - GET /api/posters/movie/20 -> 200 (9 ms)
+2026-11-05 15:00:59.311 INFO  [catalog-service,754c8926-46f8-433a-a74c-77276f9b592e] c.k.c.config.RequestTraceFilter - GET /api/posters/movie/19 -> 200 (9 ms)
+2026-11-05 15:00:59.315 INFO  [catalog-service,f74f1788-c71c-46bb-be6f-23383fb7d4ae] c.k.c.config.RequestTraceFilter - GET /api/posters/series/20 -> 200 (9 ms)
+2026-11-05 15:00:59.315 INFO  [catalog-service,16d6dca6-a184-4663-97ca-a0bcf5c64145] c.k.c.config.RequestTraceFilter - GET /api/posters/series/47 -> 200 (7 ms)
+2026-11-05 15:00:59.328 INFO  [catalog-service,a4b3b396-5db4-46b7-bcc4-4a9c7ff3cccd] c.k.c.config.RequestTraceFilter - GET /api/posters/movie/18 -> 200 (14 ms)
+2026-11-05 15:00:59.346 INFO  [catalog-service,16a7624a-acf6-4769-afba-b36395f34240] c.k.c.config.RequestTraceFilter - GET /api/posters/movie/17 -> 200 (7 ms)
+2026-11-05 15:00:59.346 INFO  [catalog-service,0ae9700f-6b48-456e-8397-6781e17c4255] c.k.c.config.RequestTraceFilter - GET /api/posters/series/46 -> 200 (7 ms)
+2026-11-05 15:01:03.233 INFO  [catalog-service,f3602c49-f3a6-4eb9-a4f7-1606747a34e3] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (17 ms)
+2026-11-05 15:01:03.286 INFO  [catalog-service,c31387a2-e075-45e5-a4b7-ce84c3a3f5a0] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (10 ms)
+2026-11-05 15:01:03.534 INFO  [catalog-service,56e3d870-abfd-4490-9e94-8c6486ee0eb4] c.k.c.config.RequestTraceFilter - GET /api/posters/series/33 -> 200 (11 ms)
+2026-11-05 15:01:06.569 INFO  [catalog-service,54e777b8-1508-4f7f-a928-6ec5f7de0dfa] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (14 ms)
+2026-11-05 15:01:06.624 INFO  [catalog-service,a9b772cf-bbd8-4c5c-bd1b-e9fd6fea464d] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (10 ms)
+2026-11-05 15:01:06.901 INFO  [catalog-service,4cbab5df-7e0b-4dde-9ed0-7c12a5e3c411] c.k.c.config.RequestTraceFilter - GET /api/posters/movie/14 -> 200 (7 ms)
+2026-11-05 15:01:06.901 INFO  [catalog-service,20fa439c-4534-4456-9c9c-2ffe4d7c791a] c.k.c.config.RequestTraceFilter - GET /api/posters/movie/24 -> 200 (7 ms)
+2026-11-05 15:01:06.901 INFO  [catalog-service,90c3d750-7cbb-494b-ab71-75b971c93047] c.k.c.config.RequestTraceFilter - GET /api/posters/movie/30 -> 200 (7 ms)
+2026-11-05 15:01:06.971 INFO  [catalog-service,05fa4d57-2659-420f-b23a-156aa68d6803] c.k.c.config.RequestTraceFilter - GET /api/posters/movie/21 -> 200 (9 ms)
+2026-11-05 15:01:06.974 INFO  [catalog-service,f324526c-3ef9-43d7-bbe8-4dfe06007ba2] c.k.c.config.RequestTraceFilter - GET /api/posters/movie/23 -> 200 (13 ms)
+2026-11-05 15:01:06.976 INFO  [catalog-service,d5631717-e663-42f8-a38c-13a6f56dd419] c.k.c.config.RequestTraceFilter - GET /api/posters/movie/31 -> 200 (15 ms)
+2026-11-05 15:01:06.976 INFO  [catalog-service,2b68bce8-ace8-412a-88aa-58aa743da2b8] c.k.c.config.RequestTraceFilter - GET /api/posters/movie/6 -> 200 (9 ms)
+2026-11-05 15:01:06.985 INFO  [catalog-service,eb613cfa-87ec-454b-918c-079cae8bce81] c.k.c.config.RequestTraceFilter - GET /api/posters/movie/15 -> 200 (9 ms)
+2026-11-05 15:01:15.858 INFO  [catalog-service,4b2c88f4-e7b4-44ca-826d-a69330662311] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (14 ms)
+2026-11-05 15:01:15.937 INFO  [catalog-service,f01c2556-1496-41dc-87a4-8b0ba1e05203] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (10 ms)
+2026-11-05 15:01:25.353 INFO  [catalog-service,6e8f1f0a-ea6d-4c26-91e4-5397dc75f96c] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (16 ms)
+2026-11-05 15:01:25.438 INFO  [catalog-service,05f35e47-aee7-4245-a788-2304a2a3ace3] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (10 ms)
+2026-11-05 15:01:28.555 INFO  [catalog-service,fd9eda3a-c687-49ba-bdf2-f0973206839e] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (14 ms)
+2026-11-05 15:01:28.638 INFO  [catalog-service,d23770cf-2f18-41d2-9c14-533ad679d088] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (11 ms)
+2026-11-05 15:01:39.577 INFO  [catalog-service,a86fa89c-540e-4db2-ac97-a0c104972d49] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (10 ms)
+2026-11-05 15:01:39.640 INFO  [catalog-service,e4abab42-1b72-4052-928d-1c04b24ea127] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (9 ms)
+2026-11-05 15:01:41.394 INFO  [catalog-service,1b410c5c-fa30-42ec-a6e0-842894e1cead] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (10 ms)
+2026-11-05 15:01:41.465 INFO  [catalog-service,48f6d25c-c226-4b41-a18a-d254497f72c2] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (9 ms)
+2026-11-05 15:02:14.145 INFO  [catalog-service,d4ef9ba5-db0b-45f1-a4fb-d6f1419c82ad] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (14 ms)
+2026-11-05 15:02:14.222 INFO  [catalog-service,ea7d6006-1665-4a0f-b844-6bfc5d72dddb] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (10 ms)
+2026-11-05 15:02:17.370 INFO  [catalog-service,61199f67-70cd-4a68-bca4-cdb61f7bd0a9] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (11 ms)
+2026-11-05 15:02:17.415 INFO  [catalog-service,da8566f9-7248-4567-8c3f-4540750cf8f6] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (8 ms)
+2026-11-05 15:02:20.765 INFO  [catalog-service,b2cfc8ec-cf2c-48d2-8935-a2ae434c44c4] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (12 ms)
+2026-11-05 15:02:20.812 INFO  [catalog-service,43cfdd28-ed5a-4dec-b041-659ef3cfe5a9] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (9 ms)
+2026-11-05 15:02:21.014 INFO  [catalog-service,24e45f4a-5bfb-4522-8372-7d835f4c04e3] c.k.c.config.RequestTraceFilter - GET /api/posters/series/28 -> 200 (10 ms)
+2026-11-05 15:02:25.558 INFO  [catalog-service,02014194-5fb9-4bf6-8823-f10bf0fcf318] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (11 ms)
+2026-11-05 15:02:25.639 INFO  [catalog-service,8fea0ae1-1daf-4c69-b7a4-205c0bf22fe6] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (12 ms)
+2026-11-05 15:02:25.844 INFO  [catalog-service,499f669e-332b-4233-ad95-f1677929a2e3] c.k.c.config.RequestTraceFilter - GET /api/posters/series/11 -> 200 (9 ms)
+2026-11-05 15:02:28.601 INFO  [catalog-service,1ad47841-7864-4bdf-a538-169f3d62401a] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (12 ms)
+2026-11-05 15:02:28.648 INFO  [catalog-service,2713505a-d507-4209-8341-7081bc1d1de7] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (10 ms)
+2026-11-05 15:02:33.014 INFO  [catalog-service,6607676a-e19e-408b-8057-5f4ed656b393] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (13 ms)
+2026-11-05 15:02:33.088 INFO  [catalog-service,b430d36e-2fa3-4eb3-8394-670544a6189f] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (11 ms)
+2026-11-05 15:02:38.465 INFO  [catalog-service,32ccc545-347b-4781-9bc2-d66c3037a835] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (12 ms)
+2026-11-05 15:02:38.539 INFO  [catalog-service,c7c040c5-8cf7-4e4a-a024-c6e5aebb0c6c] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (11 ms)
+2026-11-05 15:02:40.143 INFO  [catalog-service,86bfe8fa-5282-4eec-8489-e8177552d197] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (12 ms)
+2026-11-05 15:02:40.216 INFO  [catalog-service,535aac37-5c98-4c7e-b94a-c19c9aec85db] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (10 ms)
+2026-11-05 15:02:47.675 INFO  [catalog-service,5d4539bb-f08c-4c79-a898-fbc75a07a960] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (13 ms)
+2026-11-05 15:02:47.748 INFO  [catalog-service,f1818a3f-2556-41fd-a57e-54e33a9de177] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (10 ms)
+2026-11-05 15:02:52.612 INFO  [catalog-service,629f2899-93e1-4088-8395-72db4b11bdd4] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (13 ms)
+2026-11-05 15:02:52.693 INFO  [catalog-service,7cf63279-ad3c-4726-9721-8c53e664b012] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (11 ms)
+2026-11-05 15:03:04.283 INFO  [catalog-service,d9f8d665-bce9-472b-9d45-b6e4d6ad89cc] c.k.c.config.RequestTraceFilter - GET /api/series/batch -> 200 (14 ms)
+2026-11-05 15:03:04.303 INFO  [catalog-service,1c35ff74-5d61-4e66-a57c-c3142932e291] c.k.c.config.RequestTraceFilter - GET /api/movies/batch -> 200 (13 ms)
+2026-11-05 15:03:11.273 INFO  [catalog-service,1fb69e45-ca24-44f7-9ae3-d4da4bbbe1f3] c.k.c.config.RequestTraceFilter - GET /api/series/54 -> 200 (9 ms)
+2026-11-05 15:03:11.289 INFO  [catalog-service,473655ce-113f-460c-8c99-7f5171a1a491] c.k.c.config.RequestTraceFilter - GET /api/series/54 -> 200 (8 ms)
+2026-11-05 15:03:11.351 INFO  [catalog-service,50f9eb1d-9257-4091-9a33-991a4c842244] c.k.c.config.RequestTraceFilter - GET /api/series/batch -> 200 (14 ms)
+2026-11-05 15:03:11.372 INFO  [catalog-service,de51a5f0-d419-4138-b9f0-eabc722bd978] c.k.c.config.RequestTraceFilter - GET /api/movies/batch -> 200 (13 ms)
+2026-11-05 15:03:15.158 INFO  [catalog-service,b63a7206-9b9a-4be9-94a3-9c947a3abba6] c.k.c.config.RequestTraceFilter - GET /api/series/batch -> 200 (16 ms)
+2026-11-05 15:03:16.986 INFO  [catalog-service,8ce199a8-0604-4954-b18e-0b62c4533f5c] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (11 ms)
+2026-11-05 15:03:17.055 INFO  [catalog-service,83531858-f651-44e8-93d9-78eb77a37e76] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (12 ms)
+2026-11-05 15:03:17.093 INFO  [catalog-service,2a894f87-e794-4aac-a07b-bd3237740011] c.k.c.config.RequestTraceFilter - GET /api/series/batch -> 200 (15 ms)
+2026-11-05 15:03:18.575 INFO  [catalog-service,d6ff545c-6b53-4d10-aa29-792c6d191342] c.k.c.config.RequestTraceFilter - GET /api/series/64 -> 200 (9 ms)
+2026-11-05 15:03:24.767 INFO  [catalog-service,13e36779-ad61-4aa6-95f6-e39cf4eaa67f] c.k.c.config.RequestTraceFilter - GET /api/series/64 -> 200 (10 ms)
+2026-11-05 15:03:24.791 INFO  [catalog-service,c0cd499c-da73-4318-9514-df36aa39e32a] c.k.catalog.service.SeriesService - Îáíîâë¸í ñåğèàë id=64 title='qwerty'
+2026-11-05 15:03:24.806 INFO  [catalog-service,c0cd499c-da73-4318-9514-df36aa39e32a] c.k.c.config.RequestTraceFilter - PUT /api/series/64 -> 200 (24 ms)
+2026-11-05 15:03:24.837 INFO  [catalog-service,4b61ae91-1056-48be-8495-9f14b358d399] c.k.c.config.RequestTraceFilter - DELETE /api/posters/series/64 -> 204 (16 ms)
+2026-11-05 15:03:24.881 INFO  [catalog-service,f35556ac-7247-473f-b84c-e17ea771613a] c.k.c.config.RequestTraceFilter - GET /api/series/64 -> 200 (7 ms)
+2026-11-05 15:03:25.090 INFO  [catalog-service,3ab7a73d-5332-4d86-b02c-34b529d24440] c.k.c.config.RequestTraceFilter - GET /api/posters/series/64 -> 200 (11 ms)
+2026-11-05 15:03:26.657 INFO  [catalog-service,3c808312-305d-4309-a3b1-5df18d3c2084] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (11 ms)
+2026-11-05 15:03:26.735 INFO  [catalog-service,f915df3c-3724-4390-828e-d6bdadcd6541] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (11 ms)
+2026-11-05 15:03:26.775 INFO  [catalog-service,0d10c066-ec5c-473a-908c-604b3681151f] c.k.c.config.RequestTraceFilter - GET /api/series/batch -> 200 (14 ms)
+2026-11-05 15:03:28.456 INFO  [catalog-service,0e200774-cdb0-4fde-b2b1-22a885ad5525] c.k.c.config.RequestTraceFilter - GET /api/series/54 -> 200 (8 ms)
+2026-11-05 15:03:28.541 INFO  [catalog-service,5b0f47ae-fe9a-4330-a14a-f570783089aa] c.k.c.config.RequestTraceFilter - GET /api/series/54 -> 200 (8 ms)
+2026-11-05 15:03:36.617 INFO  [catalog-service,0075c6c6-8e0b-4a56-8d97-fdc39b03f63d] c.k.c.config.RequestTraceFilter - GET /api/series/54 -> 200 (9 ms)
+2026-11-05 15:03:36.701 INFO  [catalog-service,b6ade56f-851c-460d-aa86-6888d07dba93] c.k.c.config.RequestTraceFilter - GET /api/series/54 -> 200 (9 ms)
+2026-11-05 15:03:39.367 INFO  [catalog-service,cc64b580-c770-438c-bb20-93f799a5c40c] c.k.c.config.RequestTraceFilter - GET /api/series/54 -> 200 (8 ms)
+2026-11-05 15:03:39.448 INFO  [catalog-service,636c03c6-15ed-40f0-a51b-a9c601c711d8] c.k.c.config.RequestTraceFilter - GET /api/series/54 -> 200 (8 ms)
+2026-11-05 15:03:42.936 INFO  [catalog-service,f1e5e527-3874-4490-a104-4fafde96b945] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (12 ms)
+2026-11-05 15:03:43.011 INFO  [catalog-service,ec3e4e9a-e26b-4c5d-af24-0a62f2091cf5] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (10 ms)
+2026-11-05 15:03:43.050 INFO  [catalog-service,3928b14b-b0c1-4fcb-b4f8-1fe894f81e89] c.k.c.config.RequestTraceFilter - GET /api/series/batch -> 200 (15 ms)
+2026-11-05 15:03:45.715 INFO  [catalog-service,ef68bea4-a960-45ad-94d3-4c6269c4b038] c.k.catalog.service.SeriesService - Óäàë¸í ñåğèàë id=64
+2026-11-05 15:03:45.730 INFO  [catalog-service,ef68bea4-a960-45ad-94d3-4c6269c4b038] c.k.c.config.RequestTraceFilter - DELETE /api/series/64 -> 204 (23 ms)
+2026-11-05 15:03:45.775 INFO  [catalog-service,219ea60c-00d6-432f-8a31-643a505a07bb] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (10 ms)
+2026-11-05 15:03:45.844 INFO  [catalog-service,aeb01bf0-43ad-4be9-9d89-9bb5aa089f3b] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (9 ms)
+2026-11-05 15:03:45.884 INFO  [catalog-service,a2a8eda6-4880-462e-bcd6-1fbfd0654b8a] c.k.c.config.RequestTraceFilter - GET /api/series/batch -> 200 (13 ms)
+2026-11-05 15:04:36.852 INFO  [catalog-service,6698c1ce-a814-42b3-bbcd-0fdfdeb92ce9] c.k.catalog.service.SeriesService - Ñîçäàí ñåğèàë id=65 title='éöóêåí'
+2026-11-05 15:04:36.862 INFO  [catalog-service,6698c1ce-a814-42b3-bbcd-0fdfdeb92ce9] c.k.c.config.RequestTraceFilter - POST /api/series -> 201 (19 ms)
+2026-11-05 15:04:36.896 INFO  [catalog-service,a25886d9-2908-427a-95c6-1a1b9c6bdf29] c.k.catalog.service.PosterStorage - Ñîõğàíåíà îáëîæêà cb0ea0d3-8f90-44c3-95ae-7cc1d8b3226b.jpg (47599 áàéò, image/jpeg)
+2026-11-05 15:04:36.908 INFO  [catalog-service,a25886d9-2908-427a-95c6-1a1b9c6bdf29] c.k.c.config.RequestTraceFilter - POST /api/posters/series/65 -> 204 (28 ms)
+2026-11-05 15:04:36.952 INFO  [catalog-service,ccb1eef8-102a-45bb-9977-d5fac4b51386] c.k.c.config.RequestTraceFilter - GET /api/series/65 -> 200 (8 ms)
+2026-11-05 15:04:37.166 INFO  [catalog-service,778a1a24-a0b6-4c83-9578-49d0242307e0] c.k.c.config.RequestTraceFilter - GET /api/posters/series/65 -> 200 (10 ms)
+2026-11-05 15:04:38.154 INFO  [catalog-service,2d832be1-9b5a-4f19-9c33-68cdc6ec3158] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (10 ms)
+2026-11-05 15:04:38.224 INFO  [catalog-service,24ce01b5-389a-4f3d-82eb-2924183d32dc] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (10 ms)
+2026-11-05 15:04:38.266 INFO  [catalog-service,8693f3b8-0521-430b-acd5-c4776934cd19] c.k.c.config.RequestTraceFilter - GET /api/series/batch -> 200 (13 ms)
+2026-11-05 15:05:03.752 INFO  [catalog-service,58a71562-2cd6-48cc-ba75-58da4a2a649d] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (13 ms)
+2026-11-05 15:05:03.834 INFO  [catalog-service,bb0d643a-3d7e-46ff-b22e-ef7ef263128c] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (10 ms)
+2026-11-05 15:05:31.181 INFO  [catalog-service,513ceddd-753c-4fae-b148-297446a78ac1] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (10 ms)
+2026-11-05 15:05:31.250 INFO  [catalog-service,da7537c6-f03b-42ea-a91e-8c1afab947ca] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (10 ms)
+2026-11-05 15:05:43.642 INFO  [catalog-service,f7ef6e12-4623-42c4-acf9-3f2ec69bcc14] c.k.c.config.RequestTraceFilter - GET /api/catalog -> 200 (12 ms)
+2026-11-05 15:05:43.711 INFO  [catalog-service,93b1e6aa-ff47-4e2e-94ec-e6443d3b1384] c.k.c.config.RequestTraceFilter - GET /api/catalog/filters -> 200 (9 ms)

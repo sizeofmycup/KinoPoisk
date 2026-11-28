@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Каталог', ~{::content})}">
+<body>
+<th:block th:fragment="content">
+
+    <section class="section" data-page="catalog">
+        <div class="page-head">
+            <div class="page-head-title">
+                <h1 class="section-title">Каталог</h1>
+                <span class="muted" th:text="'Найдено: ' + ${items.totalElements}">Найдено: 0</span>
+            </div>
+        </div>
+
+        <form class="card" method="get" th:action="@{/catalog}">
+            <div class="filters">
+                <div class="field">
+                    <label for="type">Тип</label>
+                    <select id="type" name="type">
+                        <option value="ALL" th:selected="${mediaType == 'ALL'}">Все</option>
+                        <option value="SERIES" th:selected="${mediaType == 'SERIES'}">Сериалы</option>
+                        <option value="MOVIE" th:selected="${mediaType == 'MOVIE'}">Фильмы</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="q">Поиск</label>
+                    <input type="text" id="q" name="q" th:value="${q}" placeholder="Название, описание…">
+                </div>
+
+                <div class="field">
+                    <label for="genre">Жанр</label>
+                    <select id="genre" name="genre">
+                        <option value="">Все жанры</option>
+                        <option th:each="g : ${filters.genres}" th:value="${g}" th:text="${g}"
+                                th:selected="${g == genre}"></option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="country">Страна</label>
+                    <select id="country" name="country">
+                        <option value="">Все страны</option>
+                        <option th:each="c : ${filters.countries}" th:value="${c}" th:text="${c}"
+                                th:selected="${c == country}"></option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="status">Статус</label>
+                    <select id="status" name="status">
+                        <option value="">Любой статус</option>
+                        <option th:each="s : ${filters.statuses}" th:value="${s}" th:text="${s}"
+                                th:selected="${s == statusFilter}"></option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="yearFrom">Год с</label>
+                    <input type="number" id="yearFrom" name="yearFrom" th:value="${yearFrom}" min="1900" max="2100">
+                </div>
+
+                <div class="field">
+                    <label for="yearTo">Год по</label>
+                    <input type="number" id="yearTo" name="yearTo" th:value="${yearTo}" min="1900" max="2100">
+                </div>
+
+                <div class="field">
+                    <label for="sort">Сортировка</label>
+                    <select id="sort" name="sort">
+                        <option value="">По умолчанию</option>
+                        <option value="title" th:text="'По названию'" th:selected="${sort == 'title'}"></option>
+                        <option value="year_desc" th:text="'Сначала новые'" th:selected="${sort == 'year_desc'}"></option>
+                        <option value="year_asc" th:text="'Сначала старые'" th:selected="${sort == 'year_asc'}"></option>
+                        <option value="seasons_desc" th:text="'По числу сезонов'"
+                                th:selected="${sort == 'seasons_desc'}" th:if="${mediaType != 'MOVIE'}"></option>
+                        <option value="duration_desc" th:text="'По длительности'"
+                                th:selected="${sort == 'duration_desc'}" th:if="${mediaType != 'SERIES'}"></option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <button type="submit" class="btn btn-block">Найти</button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <section class="section">
+        <div th:if="${items.isEmpty()}" class="empty-state card">
+            Ничего не найдено. Попробуйте изменить условия поиска.
+        </div>
+
+        <div class="catalog-grid" th:unless="${items.isEmpty()}">
+            <article class="series-card" th:each="item : ${items.content}">
+                <div class="admin-actions" th:if="${user != null and user.role == 'ADMIN'}">
+                    <a class="icon-btn"
+                       th:href="@{/admin/content/{kind}/{id}/edit(kind=${item.mediaType == 'MOVIE' ? 'movie' : 'series'},id=${item.id})}"
+                       title="Редактировать" aria-label="Редактировать">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                        </svg>
+                    </a>
+                    <form method="post"
+                          th:action="@{/admin/content/{kind}/{id}/delete(kind=${item.mediaType == 'MOVIE' ? 'movie' : 'series'},id=${item.id})}"
+                          onsubmit="return confirm('Удалить этот тайтл из каталога?')">
+                        <button type="submit" class="icon-btn icon-btn-danger"
+                                title="Удалить" aria-label="Удалить">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 6h18"></path>
+                                <path d="M8 6V4h8v2"></path>
+                                <path d="M19 6l-1 14H6L5 6"></path>
+                                <path d="M10 11v6M14 11v6"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+                <a class="poster-link" th:href="@{${item.url}}">
+                    <img class="poster" th:src="${item.posterUrl}" th:alt="${item.title}" loading="lazy">
+                </a>
+
+                <h3>
+                    <a th:href="@{${item.url}}" th:text="${item.title}">Название</a>
+                </h3>
+                <div class="original muted" th:if="${item.originalTitle != null}"
+                     th:text="${item.originalTitle}"></div>
+
+                <div class="meta">
+                    <span th:text="${item.typeLabel}">Сериал</span>
+                    <span th:text="${item.yearsLabel}">2020</span>
+                    <span th:text="${item.metaLabel}"></span>
+                    <span th:text="${item.country}" th:if="${item.country != null}"></span>
+                    <span th:text="${item.status}" th:if="${item.status != null}"></span>
+                </div>
+
+                <div class="tags" th:if="${!item.genreList.isEmpty()}">
+                    <span class="tag" th:each="g : ${item.genreList}" th:text="${g}">Жанр</span>
+                </div>
+
+                <p class="description" th:text="${item.description}"></p>
+
+                <div class="card-footer">
+                    <span class="rating" th:if="${item.rating != null and item.rating.reviewsCount > 0}">
+                        ★ <span th:text="${item.rating.display}">0</span>
+                        <span class="muted" style="font-weight:400"
+                              th:text="'(' + ${item.rating.reviewsCount} + ')'"></span>
+                    </span>
+                    <span class="rating muted" th:if="${item.rating == null or item.rating.reviewsCount == 0}">
+                        ★ Нет оценок
+                    </span>
+
+                    <span th:if="${libraryByContent.containsKey(item.mediaType + ':' + item.id)}"
+                          class="badge"
+                          th:classappend="${libraryByContent.get(item.mediaType + ':' + item.id).status == 'WATCHING'} ? 'badge-watching'
+                            : (${libraryByContent.get(item.mediaType + ':' + item.id).status == 'COMPLETED'} ? 'badge-completed'
+                            : (${libraryByContent.get(item.mediaType + ':' + item.id).status == 'DROPPED'} ? 'badge-dropped' : 'badge-planned'))"
+                          th:text="${libraryByContent.get(item.mediaType + ':' + item.id).statusLabel}">В дневнике</span>
+                </div>
+            </article>
+        </div>
+
+        <div class="pagination" th:if="${items.totalPages > 1}">
+            <a class="btn btn-secondary btn-sm"
+               th:classappend="${items.first} ? 'disabled'"
+               th:href="@{/catalog(type=${mediaType},q=${q},genre=${genre},country=${country},status=${statusFilter},yearFrom=${yearFrom},yearTo=${yearTo},sort=${sort},page=${items.page - 1})}">Назад</a>
+            <span class="page-info"
+                  th:text="${items.page + 1} + ' / ' + ${items.totalPages} + ' · всего ' + ${items.totalElements}">1 / 1</span>
+            <a class="btn btn-secondary btn-sm"
+               th:classappend="${items.last} ? 'disabled'"
+               th:href="@{/catalog(type=${mediaType},q=${q},genre=${genre},country=${country},status=${statusFilter},yearFrom=${yearFrom},yearTo=${yearTo},sort=${sort},page=${items.page + 1})}">Вперёд</a>
+        </div>
+    </section>
+
+</th:block>
+</body>
+</html>

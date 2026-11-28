@@ -1,0 +1,141 @@
+server:
+  port: 8081
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+          routes:
+            - id: user-service
+              uri: lb://user-service
+              predicates:
+                - Path=/api/users/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: userServiceCircuitBreaker
+                    fallbackUri: forward:/fallback/user-service
+                - name: Retry
+                  args:
+                    retries: 2
+                    statuses: BAD_GATEWAY, GATEWAY_TIMEOUT, SERVICE_UNAVAILABLE
+                    methods: GET
+                    backoff:
+                      firstBackoff: 50ms
+                      maxBackoff: 500ms
+                      factor: 2
+                      basedOnPreviousValue: false
+
+            - id: catalog-service
+              uri: lb://catalog-service
+              predicates:
+                - Path=/api/series/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: catalogServiceCircuitBreaker
+                    fallbackUri: forward:/fallback/catalog-service
+
+            - id: catalog-movies
+              uri: lb://catalog-service
+              predicates:
+                - Path=/api/movies/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: catalogServiceCircuitBreaker
+                    fallbackUri: forward:/fallback/catalog-service
+
+            - id: catalog-content
+              uri: lb://catalog-service
+              predicates:
+                - Path=/api/catalog/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: catalogServiceCircuitBreaker
+                    fallbackUri: forward:/fallback/catalog-service
+
+            - id: catalog-posters
+              uri: lb://catalog-service
+              predicates:
+                - Path=/api/posters/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: catalogServiceCircuitBreaker
+                    fallbackUri: forward:/fallback/catalog-service
+
+            - id: library-service
+              uri: lb://library-service
+              predicates:
+                - Path=/api/library/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: libraryServiceCircuitBreaker
+                    fallbackUri: forward:/fallback/library-service
+
+            - id: review-service
+              uri: lb://review-service
+              predicates:
+                - Path=/api/reviews/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: reviewServiceCircuitBreaker
+                    fallbackUri: forward:/fallback/review-service
+
+          default-filters:
+            - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials X-Request-Id
+
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins:
+                  - "http://localhost:8080"
+                allowedMethods: "*"
+                allowedHeaders: "*"
+                allowCredentials: true
+
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        slow-call-duration-threshold: 3s
+        slow-call-rate-threshold: 60
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        automatic-transition-from-open-to-half-open-enabled: true
+    instances:
+      userServiceCircuitBreaker:
+        base-config: default
+      catalogServiceCircuitBreaker:
+        base-config: default
+      libraryServiceCircuitBreaker:
+        base-config: default
+      reviewServiceCircuitBreaker:
+        base-config: default
+  timelimiter:
+    configs:
+      default:
+        timeout-duration: 5s
+
+management:
+  endpoint:
+    health:
+      show-components: always
+    gateway:
+      enabled: true
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
+    org.springframework.cloud.loadbalancer: WARN

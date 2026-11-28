@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Вход', ~{::content})}">
+<body>
+<th:block th:fragment="content">
+
+    <div class="auth-wrapper">
+        <div class="card">
+            <h1>Вход в КиноПоиск</h1>
+
+            <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+            <form th:action="@{/login}" method="post" novalidate>
+                <div class="field">
+                    <label for="username">Имя пользователя или email</label>
+                    <input type="text" id="username" name="username" th:value="${username}" maxlength="120" autofocus>
+                    <div class="field-error" th:if="${fieldErrors != null and fieldErrors['username'] != null}"
+                         th:text="${fieldErrors['username']}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" name="password" maxlength="72">
+                    <div class="field-error" th:if="${fieldErrors != null and fieldErrors['password'] != null}"
+                         th:text="${fieldErrors['password']}"></div>
+                </div>
+
+                <button type="submit" class="btn btn-block">Войти</button>
+            </form>
+
+            <div class="auth-switch">
+                Нет аккаунта? <a th:href="@{/register}">Зарегистрироваться</a>
+            </div>
+        </div>
+    </div>
+
+</th:block>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title != null and !title.isEmpty()} ? ${title} + ' — КиноПоиск' : 'КиноПоиск'">КиноПоиск</title>
+    <script th:src="@{/js/theme.js}"></script>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="site-header">
+    <div class="container inner">
+        <a class="brand" th:href="@{/catalog}">Кино<span>Поиск</span></a>
+
+        <nav class="nav">
+            <a th:href="@{/catalog}" th:classappend="${currentPath == '/catalog'} ? 'active'">Каталог</a>
+            <a th:href="@{/library}" th:classappend="${currentPath == '/library'} ? 'active'"
+               th:if="${user != null}">Мой дневник</a>
+            <a th:href="@{/admin/content/new}" th:classappend="${currentPath == '/admin/content'} ? 'active'"
+               th:if="${user != null and user.role == 'ADMIN'}">Добавить</a>
+            <a th:href="@{/status}" th:classappend="${currentPath == '/status'} ? 'active'"
+               th:if="${user != null and user.role == 'ADMIN'}">Мониторинг</a>
+        </nav>
+
+        <div class="header-actions">
+            <button type="button" id="theme-toggle" class="theme-toggle" title="Переключить тему">
+                <span id="theme-icon">☾</span>
+            </button>
+
+            <th:block th:if="${user != null}">
+                <a class="btn btn-secondary btn-sm" th:href="@{/profile}"
+                   th:text="${user.label()}">Профиль</a>
+                <form th:action="@{/logout}" method="post" style="margin:0">
+                    <button type="submit" class="btn btn-sm">Выйти</button>
+                </form>
+            </th:block>
+
+            <th:block th:if="${user == null}">
+                <a class="btn btn-secondary btn-sm" th:href="@{/login}">Войти</a>
+                <a class="btn btn-sm" th:href="@{/register}">Регистрация</a>
+            </th:block>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <!-- Оставили только вывод успешных сообщений (например, после регистрации) -->
+    <div th:if="${success}" class="alert alert-success" th:text="${success}" style="margin-top:18px"></div>
+
+    <!--
+        Если вы хотите, чтобы глобальные ошибки показывались везде, КРОМЕ страницы логина,
+        используйте вот такую строку:
+        <div th:if="${error and currentPath != '/login'}" class="alert alert-error" th:text="${error}" style="margin-top:18px"></div>
+    -->
+
+    <th:block th:replace="${content}"></th:block>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        © 2026 КиноПоиск · Сериалы, фильмы и отзывы
+    </div>
+</footer>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+server:
+  port: ${SERVER_PORT:8085}
+
+spring:
+  application:
+    name: review-service
+  config:
+    import: optional:configserver:http://localhost:8888
+  datasource:
+    url: ${REVIEW_DB_URL:jdbc:postgresql://localhost:5432/kinopoisk_reviews}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true

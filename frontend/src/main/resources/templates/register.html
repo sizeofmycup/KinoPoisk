@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Регистрация', ~{::content})}">
+<body>
+<th:block th:fragment="content">
+
+    <div class="auth-wrapper">
+        <div class="card">
+            <h1>Регистрация</h1>
+
+            <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+            <form th:action="@{/register}" method="post" novalidate>
+                <div class="field">
+                    <label for="username">Имя пользователя (3–50 символов)</label>
+                    <input type="text" id="username" name="username" th:value="${username}" maxlength="50" autofocus>
+                    <div class="field-error" th:if="${fieldErrors != null and fieldErrors['username'] != null}"
+                         th:text="${fieldErrors['username']}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="text" id="email" name="email" th:value="${email}" maxlength="120">
+                    <div class="field-error" th:if="${fieldErrors != null and fieldErrors['email'] != null}"
+                         th:text="${fieldErrors['email']}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="password">Пароль (минимум 6 символов)</label>
+                    <input type="password" id="password" name="password" maxlength="72">
+                    <div class="field-error" th:if="${fieldErrors != null and fieldErrors['password'] != null}"
+                         th:text="${fieldErrors['password']}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="displayName">Отображаемое имя (необязательно)</label>
+                    <input type="text" id="displayName" name="displayName" th:value="${displayName}" maxlength="100">
+                    <div class="field-error" th:if="${fieldErrors != null and fieldErrors['displayName'] != null}"
+                         th:text="${fieldErrors['displayName']}"></div>
+                </div>
+
+                <button type="submit" class="btn btn-block">Создать аккаунт</button>
+            </form>
+
+            <div class="auth-switch">
+                Уже есть аккаунт? <a th:href="@{/login}">Войти</a>
+            </div>
+        </div>
+    </div>
+
+</th:block>
+</body>
+</html>
