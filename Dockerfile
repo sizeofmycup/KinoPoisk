@@ -4,6 +4,7 @@ FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /workspace
 
 ARG SERVICE
+RUN test -n "$SERVICE" || (echo "ERROR: Docker build arg SERVICE is required. Example: --build-arg SERVICE=api-gateway" && exit 1)
 
 COPY .mvn .mvn
 COPY mvnw pom.xml ./

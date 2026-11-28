@@ -1,2 +1,2 @@
 server:
-  port: 8083
+  port: ${SERVER_PORT:${PORT:8083}}
