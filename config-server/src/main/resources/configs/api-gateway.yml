@@ -97,8 +97,8 @@ spring:
           globalcors:
             cors-configurations:
               '[/**]':
-                allowedOrigins:
-                  - "http://localhost:8080"
+                allowedOriginPatterns:
+                  - "${CORS_ALLOWED_ORIGIN_PATTERNS:http://localhost:8080}"
                 allowedMethods: "*"
                 allowedHeaders: "*"
                 allowCredentials: true

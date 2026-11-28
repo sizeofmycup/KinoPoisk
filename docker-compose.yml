@@ -1,0 +1,263 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: kinopoisk-postgres
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  discovery-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE: discovery-server
+    container_name: kinopoisk-discovery
+    environment:
+      JAVA_OPTS: ${JAVA_OPTS:--Xms128m -Xmx256m}
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+    ports:
+      - "${DISCOVERY_PORT:-8761}:8761"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8761/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+    restart: unless-stopped
+
+  config-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE: config-server
+    container_name: kinopoisk-config
+    environment:
+      JAVA_OPTS: ${JAVA_OPTS:--Xms128m -Xmx256m}
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+    ports:
+      - "${CONFIG_PORT:-8888}:8888"
+    depends_on:
+      discovery-server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8888/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+    restart: unless-stopped
+
+  user-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE: user-service
+    container_name: kinopoisk-user
+    environment:
+      JAVA_OPTS: ${JAVA_OPTS:--Xms128m -Xmx384m}
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      CONFIG_SERVER_URL: http://config-server:8888
+      USER_DB_URL: jdbc:postgresql://postgres:5432/kinopoisk_users
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      JWT_SECRET: ${JWT_SECRET:-kinopoisk-super-secret-key-for-jwt-hs256-signing-2026-change-me}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      discovery-server:
+        condition: service_healthy
+      config-server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8082/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    restart: unless-stopped
+
+  catalog-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE: catalog-service
+    container_name: kinopoisk-catalog
+    environment:
+      JAVA_OPTS: ${JAVA_OPTS:--Xms128m -Xmx384m}
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      CONFIG_SERVER_URL: http://config-server:8888
+      CATALOG_DB_URL: jdbc:postgresql://postgres:5432/kinopoisk_catalog
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      POSTERS_DIR: /app/data/posters
+    volumes:
+      - posters_data:/app/data/posters
+    depends_on:
+      postgres:
+        condition: service_healthy
+      discovery-server:
+        condition: service_healthy
+      config-server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8083/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    restart: unless-stopped
+
+  library-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE: library-service
+    container_name: kinopoisk-library
+    environment:
+      JAVA_OPTS: ${JAVA_OPTS:--Xms128m -Xmx384m}
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      CONFIG_SERVER_URL: http://config-server:8888
+      LIBRARY_DB_URL: jdbc:postgresql://postgres:5432/kinopoisk_library
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      discovery-server:
+        condition: service_healthy
+      config-server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8084/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    restart: unless-stopped
+
+  review-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE: review-service
+    container_name: kinopoisk-review
+    environment:
+      JAVA_OPTS: ${JAVA_OPTS:--Xms128m -Xmx384m}
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      CONFIG_SERVER_URL: http://config-server:8888
+      REVIEW_DB_URL: jdbc:postgresql://postgres:5432/kinopoisk_reviews
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      discovery-server:
+        condition: service_healthy
+      config-server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8085/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    restart: unless-stopped
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE: api-gateway
+    container_name: kinopoisk-gateway
+    environment:
+      JAVA_OPTS: ${JAVA_OPTS:--Xms128m -Xmx384m}
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      CONFIG_SERVER_URL: http://config-server:8888
+      JWT_SECRET: ${JWT_SECRET:-kinopoisk-super-secret-key-for-jwt-hs256-signing-2026-change-me}
+      CORS_ALLOWED_ORIGIN_PATTERNS: ${CORS_ALLOWED_ORIGIN_PATTERNS:-http://localhost:8080}
+    ports:
+      - "${GATEWAY_PORT:-8081}:8081"
+    depends_on:
+      user-service:
+        condition: service_healthy
+      catalog-service:
+        condition: service_healthy
+      library-service:
+        condition: service_healthy
+      review-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8081/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE: frontend
+    container_name: kinopoisk-frontend
+    environment:
+      JAVA_OPTS: ${JAVA_OPTS:--Xms128m -Xmx384m}
+      GATEWAY_URL: http://api-gateway:8081
+      APP_PROBE_CONFIG_SERVER_HEALTH_URL: http://config-server:8888/actuator/health
+      APP_PROBE_CONFIG_SERVER_DOCS_URL: http://config-server:8888/swagger-ui/index.html
+      APP_PROBE_DISCOVERY_SERVER_HEALTH_URL: http://discovery-server:8761/actuator/health
+      APP_PROBE_DISCOVERY_SERVER_DOCS_URL: http://discovery-server:8761/swagger-ui/index.html
+      APP_PROBE_API_GATEWAY_HEALTH_URL: http://api-gateway:8081/actuator/health
+      APP_PROBE_API_GATEWAY_DOCS_URL: http://api-gateway:8081/swagger-ui/index.html
+      APP_PROBE_USER_SERVICE_HEALTH_URL: http://user-service:8082/actuator/health
+      APP_PROBE_USER_SERVICE_DOCS_URL: http://user-service:8082/swagger-ui/index.html
+      APP_PROBE_CATALOG_SERVICE_HEALTH_URL: http://catalog-service:8083/actuator/health
+      APP_PROBE_CATALOG_SERVICE_DOCS_URL: http://catalog-service:8083/swagger-ui/index.html
+      APP_PROBE_LIBRARY_SERVICE_HEALTH_URL: http://library-service:8084/actuator/health
+      APP_PROBE_LIBRARY_SERVICE_DOCS_URL: http://library-service:8084/swagger-ui/index.html
+      APP_PROBE_REVIEW_SERVICE_HEALTH_URL: http://review-service:8085/actuator/health
+      APP_PROBE_REVIEW_SERVICE_DOCS_URL: http://review-service:8085/swagger-ui/index.html
+      APP_PROBE_FRONTEND_HEALTH_URL: http://localhost:8080/actuator/health
+      APP_PROBE_FRONTEND_DOCS_URL: http://localhost:8080
+    ports:
+      - "${FRONTEND_PORT:-8080}:8080"
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  posters_data:

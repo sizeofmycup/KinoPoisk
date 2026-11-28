@@ -19,9 +19,11 @@ public class StatusController {
     public static final String ADMIN_ROLE = "ADMIN";
 
     private final ServiceStatusProbe probe;
+    private final ProbeTargetsRegistry targetsRegistry;
 
-    public StatusController(ServiceStatusProbe probe) {
+    public StatusController(ServiceStatusProbe probe, ProbeTargetsRegistry targetsRegistry) {
         this.probe = probe;
+        this.targetsRegistry = targetsRegistry;
     }
 
     @GetMapping("/status")
@@ -35,7 +37,7 @@ public class StatusController {
         }
 
         Map<String, ServiceStatusProbe.ServiceStatus> statuses = new LinkedHashMap<>();
-        for (ServiceProbeTarget target : ServiceProbeTarget.values()) {
+        for (ServiceProbeTarget target : targetsRegistry.targets()) {
             statuses.put(target.displayName(), probe.check(target));
         }
         model.addAttribute("statuses", statuses);

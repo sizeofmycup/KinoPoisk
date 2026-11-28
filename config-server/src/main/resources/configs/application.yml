@@ -12,6 +12,7 @@ spring:
     default-property-inclusion: non_null
 
 server:
+  forward-headers-strategy: framework
   error:
     include-message: always
     include-binding-errors: always
@@ -49,7 +50,7 @@ eureka:
     register-with-eureka: true
     fetch-registry: true
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
   instance:
     prefer-ip-address: true
     lease-renewal-interval-in-seconds: 10

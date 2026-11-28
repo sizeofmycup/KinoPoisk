@@ -1,11 +1,12 @@
 server:
-  port: 8080
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: framework
 
 spring:
   application:
     name: frontend
   thymeleaf:
-    cache: false
+    cache: ${THYMELEAF_CACHE:false}
   servlet:
     multipart:
       max-file-size: 5MB

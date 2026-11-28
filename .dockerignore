@@ -1,0 +1,17 @@
+.git
+.idea
+.vscode
+**/target
+**/.DS_Store
+logs
+*.log
+.env
+.env.*
+!.env.example
+data/posters
+docker-compose.override.yml
+README.md
+DEPLOY.md
+run-all.ps1
+*.sql
+!docker/init-db.sql

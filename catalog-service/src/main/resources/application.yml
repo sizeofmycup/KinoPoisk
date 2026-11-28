@@ -5,7 +5,7 @@ spring:
   application:
     name: catalog-service
   config:
-    import: optional:configserver:http://localhost:8888
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}
   datasource:
     url: ${CATALOG_DB_URL:jdbc:postgresql://localhost:5432/kinopoisk_catalog}
     username: ${DB_USER:postgres}
